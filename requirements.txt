@@ -1,0 +1,4 @@
+pandas>=2.2
+duckdb>=1.1
+nba_api>=1.5
+pyarrow>=15

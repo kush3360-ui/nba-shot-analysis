@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/raw/
+data/processed/
+data/*.duckdb
+data/*.duckdb.wal
+data/*.log
+exports/powerbi/
+exports/r/
+.DS_Store
+.Rhistory
