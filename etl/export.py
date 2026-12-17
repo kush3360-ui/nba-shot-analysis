@@ -42,7 +42,7 @@ R_EXPORTS = {
     # One row per shot, only the columns the tests need (keeps the file small).
     "shots_for_testing": """
         SELECT shot_id, season, game_id, game_date, player_id, player_name, team_abbr,
-               zone_group, shot_family, distance_bucket, shot_distance_ft, period,
+               zone_group, shot_family, distance_bucket, shot_distance_ft, period, seconds_left_in_period,
                is_late_game, is_home, is_three, shot_made, points
         FROM v_shots""",
     "player_season_summary": "SELECT * FROM ({q})".format(q=POWERBI["agg_player_season"]),
