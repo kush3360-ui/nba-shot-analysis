@@ -138,18 +138,25 @@ Power check: the test could detect a gap as small as 0.9 pts at 80% power, so th
 **Limitations:** the shot data has no score margin, so "late game" is time-based, not true clutch
 time; it has no defender distance, so shot quality is approximated by zone and distance.
 
-## Next step: Power BI dashboard
+## Power BI dashboard (browser version)
 
-Power BI Desktop is Windows-only, so the model is exported as CSVs in
-`exports/powerbi/` (fact table + dimensions + two pre-aggregated tables), plus
-`exports/stats/hypothesis_test_results.csv` for a statistics page. Import them
-on a Windows machine or VM, relate `fact_shots` to each `dim_*` on its id
-column, and build the dashboard.
+Power BI Desktop is Windows-only, so the dashboard is built at app.powerbi.com.
+`etl/export_powerbi_web.py` turns the database into
+`exports/powerbi_web/nba_shot_dashboard_model.xlsx`: a 10-table star schema,
+pre-aggregated so every table fits under Excel's row limit (the Shots fact table
+still sums back to all 1,089,147 attempts), plus 2 ft court-cell tables for shot charts
+and the R test results. **[docs/powerbi_web_build_guide.md](docs/powerbi_web_build_guide.md)**
+walks through the upload, relationships, ~30 DAX measures (eFG%, points over
+expected, RANKX), and a 5-page layout: League Overview, Shot Charts, Player
+Efficiency, Team Shot Diet and Hypothesis Tests.
+
+The full-detail CSVs in `exports/powerbi/` remain for Power BI Desktop on Windows.
 
 ## Repository layout
 
 ```
-etl/            extract.py, transform.py, load.py, export.py
+etl/            extract.py, transform.py, load.py, export.py, export_powerbi_web.py
+docs/           Power BI build guide
 sql/            schema.sql, analysis/01-07 *.sql
 analysis_r/     R hypothesis / A/B tests (run_all.R)
 figures/        charts from the R tests
