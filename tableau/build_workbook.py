@@ -119,13 +119,13 @@ calc("PPSVL", "PPS vs League", f"{ref('PPS')} - MIN({ref('LGPPS')})", fmt="n+#,#
 calc("PSFGA", "Player Season FGA", "{ FIXED [season], [player_id] : COUNT([shot_id]) }", "integer", fmt=INT)
 calc("QUAL", "Qualified 500+ FGA", f"{ref('PSFGA')} >= 500", "boolean", "dimension", "nominal")
 calc("CAREER", "Player Career FGA", "{ FIXED [player_id] : COUNT([shot_id]) }", "integer", "dimension", "quantitative", INT)
-calc("LATE", "Late-Game 3P%",
+calc("LATE", "Last 5 Min 3P%",
      'SUM(IF [game_phase] = "Last 5 min Q4/OT" AND [is_three] = 1 THEN [shot_made] END)\n'
      '/ SUM(IF [game_phase] = "Last 5 min Q4/OT" AND [is_three] = 1 THEN 1 END)', fmt=PCT)
-calc("REST", "Rest-of-Game 3P%",
+calc("REST", "Rest of Game 3P%",
      'SUM(IF [game_phase] = "Rest of game" AND [is_three] = 1 THEN [shot_made] END)\n'
      '/ SUM(IF [game_phase] = "Rest of game" AND [is_three] = 1 THEN 1 END)', fmt=PCT)
-calc("CHG", "Late-Game 3P% Change", f"{ref('LATE')} - {ref('REST')}", fmt="p+0.0%;-0.0%")
+calc("CHG", "Change", f"{ref('LATE')} - {ref('REST')}", fmt="p+0.0%;-0.0%")
 calc("RESULT", "Result", 'IF [shot_made] = 1 THEN "Made" ELSE "Missed" END', "string", "dimension", "nominal")
 calc("HEXX", "Hex X", "HEXBINX([loc_x] / 8, [loc_y] / 8) * 8", "real", "dimension", "quantitative")
 calc("HEXY", "Hex Y", "HEXBINY([loc_x] / 8, [loc_y] / 8) * 8", "real", "dimension", "quantitative")
@@ -162,11 +162,21 @@ def sub(parent, tag, **attrs):
     return ET.SubElement(parent, tag, {k.replace("__", ":"): str(v) for k, v in attrs.items() if v is not None})
 
 
+# Short display names, so colour keys and headers fit
+VALUE_ALIASES = {"zone_group": {"Rim (Restricted Area)": "Rim", "Paint (Non-RA)": "Paint",
+                                "Above the Break 3": "Above-Break 3"}}
+MEASURE_ALIASES = {"PPS": "Pts/Shot", "POE": "POE", "POE100": "POE/100"}
+
+
 def column_el(parent, name, datatype, role, typ, caption=None, formula=None, fmt=None):
     el = sub(parent, "column", caption=caption, datatype=datatype, **{"default-format": fmt},
              name=f"[{name}]", role=role, type=typ)
     if formula is not None:
         sub(el, "calculation", **{"class": "tableau"}, formula=formula)
+    if name in VALUE_ALIASES:
+        al = sub(el, "aliases")
+        for k, v in VALUE_ALIASES[name].items():
+            sub(al, "alias", key=f'"{k}"', value=v)
     return el
 
 
@@ -191,6 +201,10 @@ def datasource(parent, name, caption, directory, filename, cols, with_calcs):
     sub(ds, "aliases", enabled="yes")
     for c, (dt, role, typ) in cols.items():
         column_el(ds, c, dt, role, typ, CAPTIONS.get(c))
+    if with_calcs:
+        al = sub(sub(ds, "column", datatype="string", name="[:Measure Names]", role="dimension", type="nominal"), "aliases")
+        for k, v in MEASURE_ALIASES.items():
+            sub(al, "alias", key=f'"{q(name, usr(k))}"', value=v)
     if not with_calcs:
         column_el(ds, P_TEXT[0], "string", "dimension", "nominal", P_TEXT[1], P_TEXT[2])
     if with_calcs:
@@ -269,7 +283,8 @@ sheet("Player Shot Chart", cols=[sm("loc_x")], rows=[sm("loc_y")], mark="Circle"
 QUAL = f_members(dim("Calculation_QUAL"), [True])
 sheet("Player Leaderboard", rows=[dim("player_name")], cols=[":Measure Names"], mark="Text",
       text="Multiple Values", measure_names=[usr(k) for k in ["FGA", "EFG", "PPS", "POE", "POE100"]],
-      filters=[QUAL, PLAYERS], sort=("computed", dim("player_name"), usr("POE")))
+      filters=[QUAL, PLAYERS], sort=("computed", dim("player_name"), usr("POE")),
+      widths={dim("player_name"): 140, ":Measure Names": 58})
 sheet("Shot-Making Ranking", rows=[dim("player_name")], cols=[usr("POE")], mark="Bar", color=usr("POE"),
       label=usr("POE"), tooltip=[usr("FGA"), usr("EFG")], filters=[QUAL, PLAYERS],
       sort=("computed", dim("player_name"), usr("POE")), show_labels=True, ramp=(usr("POE"), -150, 0, 150))
@@ -418,7 +433,11 @@ def build_worksheet(parent, ws):
     if ws["widths"]:
         rule = sub(style, "style-rule", element="header")
         for inst, px in ws["widths"].items():
-            sub(rule, "format", attr="width", field=q(ds, inst), value=px)
+            if inst != ":Measure Names":
+                sub(rule, "format", attr="width", field=q(ds, inst), value=px)
+        if ":Measure Names" in ws["widths"]:
+            sub(sub(style, "style-rule", element="cell"), "format", attr="width",
+                field=q(ds, ":Measure Names"), value=ws["widths"][":Measure Names"])
     if ws["measure_names"] and not ws["rows"]:          # KPI tiles: big centred numbers
         rule = sub(style, "style-rule", element="cell")
         sub(rule, "format", attr="font-size", value="22")
@@ -477,26 +496,32 @@ def build_worksheet(parent, ws):
 DASHBOARDS = [
     ("League Overview", "Where the points come from",
      "Rim shots and corner 3s return 1.16 to 1.34 points per shot; mid-range jumpers return 0.83. 1.09M shots, 2021-22 to 2025-26.",
-     [("KPI Tiles", 0, 12, 100, 14), ("PPS by Zone", 0, 26, 50, 37), ("Shot Mix Trend", 50, 26, 50, 37),
+     [("KPI Tiles", 0, 12, 100, 14), ("PPS by Zone", 0, 30, 50, 33), ("Shot Mix Trend", 50, 30, 50, 33),
       ("Three-Point Rate by Month", 0, 63, 100, 37)],
      [("PPS by Zone", dim("season"))]),
     ("Shot Charts", "Shot charts: where efficiency lives",
      "Left: every shot in the league; bigger dots = more attempts, navy = more points per shot, red = fewer. Right: one player's shots.",
      [("League Shot Chart", 0, 0, 0, 0), ("Player Shot Chart", 0, 0, 0, 0)], []),
     ("Player Efficiency", "Who makes shots better than expected?",
-     "Points over expected = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.",
+     "Points over expected (POE) = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.",
      [("Shot-Making Ranking", 0, 12, 50, 88), ("Player Leaderboard", 50, 12, 50, 44), ("Volume vs Efficiency", 50, 56, 50, 44)],
      [("Shot-Making Ranking", dim("season"))]),
     ("Team Shot Diet", "Does a modern shot diet make a team efficient?",
      "Only weakly: across teams, the rim + 3 share of shots correlates with points per shot at r = 0.10 in 2025-26. Shot-making matters as much as selection.",
-     [("Team Diet vs Efficiency", 0, 12, 55, 88), ("Team Shot Mix", 55, 12, 45, 88)],
+     [("Team Diet vs Efficiency", 0, 16, 55, 84), ("Team Shot Mix", 55, 16, 45, 84)],
      [("Team Diet vs Efficiency", dim("season"))]),
     ("Hypothesis Tests", "A/B tests in R: late-game threes and corner 3 vs mid-range",
      "Late-game 3P% drops 3.7 points (95% CI -4.2 to -3.3), confirmed with a game-clustered bootstrap, a within-player paired test and logistic regression. A corner 3 is worth 0.33 more points per shot than a mid-range jumper.",
-     [("Late-Game KPI", 0, 13, 35, 14), ("3P% by Minute", 0, 27, 60, 38), ("Corner 3 vs Mid-Range FG%", 60, 13, 20, 52),
+     [("Late-Game KPI", 0, 13, 60, 14), ("3P% by Minute", 0, 27, 60, 38), ("Corner 3 vs Mid-Range FG%", 60, 13, 20, 52),
       ("Corner 3 vs Mid-Range PPS", 80, 13, 20, 52), ("Test Results", 0, 65, 100, 35)],
      []),
 ]
+
+
+LEGENDS = {
+    "League Overview": [("Shot Mix Trend", dim("zone_group"), 0, 26, 100, 4)],
+    "Team Shot Diet": [("Team Shot Mix", dim("zone_group"), 0, 12, 100, 4)],
+}
 
 
 def px_zone(root, zid, x, y, w, h, **attrs):
@@ -518,7 +543,7 @@ def shot_chart_zones(root, zid):
         px_zone(root, zid, x, top, w, h, param=court, **{"is-scaled": "1", "type-v2": "bitmap"})
         px_zone(root, zid, x, top, w, h, name=chart, **{"show-title": "false"})
         px_zone(root, zid, x, top + h + 8, 300, 60, name=chart, param=q(DS, legend),
-                **{"pane-specification-id": "0", "type-v2": "color"})
+                **{"leg-item-layout": "horz", "pane-specification-id": "0", "type-v2": "color"})
 
 
 def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
@@ -541,6 +566,10 @@ def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
     if name == "Shot Charts":
         shot_chart_zones(root, zid)
         tiles = []
+    for sheet_name, inst, x, y, w, h in LEGENDS.get(name, []):
+        sub(root, "zone", h=str(h * 1000), id=next(zid), **{"leg-item-layout": "horz"}, name=sheet_name,
+            **{"pane-specification-id": "0"}, param=q(DS, inst), **{"show-title": "false"},
+            **{"type-v2": "color"}, w=str(w * 1000 - 1000), x=str(x * 1000 + 500), y=str(y * 1000))
     for sheet_name, x, y, w, h in tiles:
         yy = max(y, 11)
         hh = h - (yy - y)

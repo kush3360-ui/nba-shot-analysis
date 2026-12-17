@@ -63,7 +63,13 @@
       <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
       <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
       <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-      <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+      <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+        <aliases>
+          <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+          <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+          <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+        </aliases>
+      </column>
       <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
       <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
       <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -77,6 +83,13 @@
       <column datatype="integer" name="[shot_made]" role="measure" type="quantitative" />
       <column datatype="integer" name="[points]" role="measure" type="quantitative" />
       <column datatype="real" name="[expected_points]" role="measure" type="quantitative" />
+      <column datatype="string" name="[:Measure Names]" role="dimension" type="nominal">
+        <aliases>
+          <alias key="&quot;[federated.nbashots0001].[usr:Calculation_PPS:qk]&quot;" value="Pts/Shot" />
+          <alias key="&quot;[federated.nbashots0001].[usr:Calculation_POE:qk]&quot;" value="POE" />
+          <alias key="&quot;[federated.nbashots0001].[usr:Calculation_POE100:qk]&quot;" value="POE/100" />
+        </aliases>
+      </column>
       <column caption="FGA" datatype="integer" default-format="n#,##0" name="[Calculation_FGA]" role="measure" type="quantitative">
         <calculation class="tableau" formula="COUNT([shot_id])" />
       </column>
@@ -131,13 +144,13 @@
       <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
         <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
       </column>
-      <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+      <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
       </column>
-      <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+      <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
         <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
       </column>
-      <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+      <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
         <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
       </column>
       <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -255,7 +268,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -323,13 +342,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -395,7 +414,7 @@
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{7E00228D-8610-4311-BD97-02EAECD502AE}" />
+      <simple-id uuid="{807F91E8-DC8F-4BFB-8E69-B1364F06EB47}" />
     </worksheet>
     <worksheet name="PPS by Zone">
       <table>
@@ -418,7 +437,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -486,13 +511,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -550,7 +575,7 @@
         <rows>[federated.nbashots0001].[none:zone_group:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_PPS:qk]</cols>
       </table>
-      <simple-id uuid="{4C2AF0B0-D5F3-4E8F-AFB9-141B6430B9CC}" />
+      <simple-id uuid="{47D71BA5-1A80-4D52-A12D-BB5C805DEFE7}" />
     </worksheet>
     <worksheet name="Shot Mix Trend">
       <table>
@@ -573,7 +598,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -641,13 +672,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -691,7 +722,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</rows>
         <cols>[federated.nbashots0001].[none:season:nk]</cols>
       </table>
-      <simple-id uuid="{D614EDA8-3B7F-43C8-A252-CDDDD5E0EAB8}" />
+      <simple-id uuid="{A597DEA7-656A-432E-B7C3-6759666A3A84}" />
     </worksheet>
     <worksheet name="Three-Point Rate by Month">
       <table>
@@ -714,7 +745,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -782,13 +819,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -832,7 +869,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_TPR:qk]</rows>
         <cols>[federated.nbashots0001].[tmn:game_date:qk]</cols>
       </table>
-      <simple-id uuid="{35A289A7-400E-48E0-92E7-31BD1D718B69}" />
+      <simple-id uuid="{0CE29DCE-C0EF-47DB-B236-C01E06476E64}" />
     </worksheet>
     <worksheet name="League Shot Chart">
       <table>
@@ -855,7 +892,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -923,13 +966,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1011,7 +1054,7 @@
         <rows>[federated.nbashots0001].[none:Calculation_HEXY:qk]</rows>
         <cols>[federated.nbashots0001].[none:Calculation_HEXX:qk]</cols>
       </table>
-      <simple-id uuid="{3BDF5DC3-292D-4C44-8DE8-1292B2685640}" />
+      <simple-id uuid="{113ABA0F-A750-46CE-81E3-C8F62E661BB7}" />
     </worksheet>
     <worksheet name="Player Shot Chart">
       <table>
@@ -1034,7 +1077,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1102,13 +1151,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1182,7 +1231,7 @@
         <rows>[federated.nbashots0001].[sum:loc_y:qk]</rows>
         <cols>[federated.nbashots0001].[sum:loc_x:qk]</cols>
       </table>
-      <simple-id uuid="{ECCC3A95-5DE0-4C1B-9465-C874E6EC68F1}" />
+      <simple-id uuid="{A3E918CD-C5A9-4581-AA36-EE3F2F4E99C7}" />
     </worksheet>
     <worksheet name="Player Leaderboard">
       <table>
@@ -1205,7 +1254,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1273,13 +1328,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1332,7 +1387,14 @@
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="header">
+            <format attr="width" field="[federated.nbashots0001].[none:player_name:nk]" value="140" />
+          </style-rule>
+          <style-rule element="cell">
+            <format attr="width" field="[federated.nbashots0001].[:Measure Names]" value="58" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1347,7 +1409,7 @@
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{B79150B7-1560-471E-9DA8-AED2E52FF882}" />
+      <simple-id uuid="{BF48DAFA-C78D-4E87-B78B-B4713311602C}" />
     </worksheet>
     <worksheet name="Shot-Making Ranking">
       <table>
@@ -1370,7 +1432,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1438,13 +1506,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1511,7 +1579,7 @@
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_POE:qk]</cols>
       </table>
-      <simple-id uuid="{AEB7B3B7-D25A-44DD-82DB-1A2A5BD55C02}" />
+      <simple-id uuid="{8EE70474-D510-416D-9A50-725AA74F48C7}" />
     </worksheet>
     <worksheet name="Volume vs Efficiency">
       <table>
@@ -1534,7 +1602,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1602,13 +1676,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1663,7 +1737,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_EFG:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_TPR:qk]</cols>
       </table>
-      <simple-id uuid="{12D28CC8-0DA2-4979-AA96-55E2B687A0A9}" />
+      <simple-id uuid="{C1D85F28-292F-4EBB-B327-47CBB4D6D7BE}" />
     </worksheet>
     <worksheet name="Team Diet vs Efficiency">
       <table>
@@ -1686,7 +1760,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1754,13 +1834,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1812,7 +1892,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_RIM3:qk]</cols>
       </table>
-      <simple-id uuid="{2E3541F2-BFB3-4505-8AC4-D49C61143993}" />
+      <simple-id uuid="{7A65288E-A4D6-42DE-9F67-60925B6EE3C4}" />
     </worksheet>
     <worksheet name="Team Shot Mix">
       <table>
@@ -1835,7 +1915,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -1903,13 +1989,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -1964,7 +2050,7 @@
         <rows>[federated.nbashots0001].[none:team_abbr:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</cols>
       </table>
-      <simple-id uuid="{22963BC2-A7F5-4ED5-8B79-C1168D969415}" />
+      <simple-id uuid="{AB66E83C-C5A3-40CF-AF50-A935B10CED6D}" />
     </worksheet>
     <worksheet name="Late-Game KPI">
       <table>
@@ -1987,7 +2073,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -2055,13 +2147,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -2116,7 +2208,7 @@
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{5A533563-86BA-40C8-95BE-4392DFF1B5BD}" />
+      <simple-id uuid="{C0669FF5-071C-47BA-8BC2-8FA8E78A1D20}" />
     </worksheet>
     <worksheet name="3P% by Minute">
       <table>
@@ -2139,7 +2231,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -2207,13 +2305,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -2284,7 +2382,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_TPP:qk]</rows>
         <cols>[federated.nbashots0001].[none:minutes_left_in_period:ok]</cols>
       </table>
-      <simple-id uuid="{57C02E62-FBE7-4547-A7E4-46DCE3AA8039}" />
+      <simple-id uuid="{EF1C7CF3-1EE6-4812-B4A8-D228E304D3A7}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range FG%">
       <table>
@@ -2307,7 +2405,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -2375,13 +2479,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -2428,7 +2532,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_FGP:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{355F1A9D-0C54-4F1A-811E-A1495842C1A1}" />
+      <simple-id uuid="{3E130C18-0107-4CBF-8CBB-186B8D982F13}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range PPS">
       <table>
@@ -2451,7 +2555,13 @@
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
             <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal">
+              <aliases>
+                <alias key="&quot;Rim (Restricted Area)&quot;" value="Rim" />
+                <alias key="&quot;Paint (Non-RA)&quot;" value="Paint" />
+                <alias key="&quot;Above the Break 3&quot;" value="Above-Break 3" />
+              </aliases>
+            </column>
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
@@ -2519,13 +2629,13 @@
             <column caption="Player Career FGA" datatype="integer" default-format="n#,##0" name="[Calculation_CAREER]" role="dimension" type="quantitative">
               <calculation class="tableau" formula="{ FIXED [player_id] : COUNT([shot_id]) }" />
             </column>
-            <column caption="Late-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
+            <column caption="Last 5 Min 3P%" datatype="real" default-format="p0.0%" name="[Calculation_LATE]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Last 5 min Q4/OT&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Rest-of-Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
+            <column caption="Rest of Game 3P%" datatype="real" default-format="p0.0%" name="[Calculation_REST]" role="measure" type="quantitative">
               <calculation class="tableau" formula="SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN [shot_made] END)&#10;/ SUM(IF [game_phase] = &quot;Rest of game&quot; AND [is_three] = 1 THEN 1 END)" />
             </column>
-            <column caption="Late-Game 3P% Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
+            <column caption="Change" datatype="real" default-format="p+0.0%;-0.0%" name="[Calculation_CHG]" role="measure" type="quantitative">
               <calculation class="tableau" formula="[Calculation_LATE] - [Calculation_REST]" />
             </column>
             <column caption="Result" datatype="string" name="[Calculation_RESULT]" role="dimension" type="nominal">
@@ -2572,7 +2682,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{AF17C257-76A6-4679-9098-408BB0F72406}" />
+      <simple-id uuid="{EBFA95AD-DD53-423D-B235-BF5DFE429E17}" />
     </worksheet>
     <worksheet name="Test Results">
       <table>
@@ -2659,7 +2769,7 @@
         <rows>([federated.stattests001].[none:test_id:nk] / [federated.stattests001].[none:question:nk] / [federated.stattests001].[none:method:nk] / [federated.stattests001].[none:Calculation_PTEXT:nk])</rows>
         <cols>[federated.stattests001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{F40F90AB-90C3-46A4-86FD-E3561D3EFFBF}" />
+      <simple-id uuid="{3E364BDB-7922-43D8-BE8C-3DA442B24CE3}" />
     </worksheet>
   </worksheets>
   <dashboards>
@@ -2679,13 +2789,14 @@
             </formatted-text>
           </zone>
           <zone h="4500" id="4" mode="dropdown" name="PPS by Zone" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
-          <zone h="13500" id="5" name="KPI Tiles" w="99000" x="500" y="12000" />
-          <zone h="36500" id="6" name="PPS by Zone" w="49000" x="500" y="26000" />
-          <zone h="36500" id="7" name="Shot Mix Trend" w="49000" x="50500" y="26000" />
-          <zone h="36500" id="8" name="Three-Point Rate by Month" w="99000" x="500" y="63000" />
+          <zone h="4000" id="5" leg-item-layout="horz" name="Shot Mix Trend" pane-specification-id="0" param="[federated.nbashots0001].[none:zone_group:nk]" show-title="false" type-v2="color" w="99000" x="500" y="26000" />
+          <zone h="13500" id="6" name="KPI Tiles" w="99000" x="500" y="12000" />
+          <zone h="32500" id="7" name="PPS by Zone" w="49000" x="500" y="30000" />
+          <zone h="32500" id="8" name="Shot Mix Trend" w="49000" x="50500" y="30000" />
+          <zone h="36500" id="9" name="Three-Point Rate by Month" w="99000" x="500" y="63000" />
         </zone>
       </zones>
-      <simple-id uuid="{062DE1FA-F3B8-41A6-ADF0-F4AA0F26BFE0}" />
+      <simple-id uuid="{14741554-1AF4-4E97-B701-12D03DCE28E9}" />
     </dashboard>
     <dashboard name="Shot Charts">
       <style />
@@ -2710,7 +2821,7 @@
           <zone h="7000" id="5" w="18333" x="30417" y="13500" mode="dropdown" name="League Shot Chart" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" />
           <zone h="67000" id="6" w="47500" x="1250" y="21250" param="/Users/kushpatel/Downloads/nba-shot-analysis/tableau/court_halfcourt.png" is-scaled="1" type-v2="bitmap" />
           <zone h="67000" id="7" w="47500" x="1250" y="21250" name="League Shot Chart" show-title="false" />
-          <zone h="7500" id="8" w="25000" x="1250" y="89250" name="League Shot Chart" param="[federated.nbashots0001].[usr:Calculation_PPS:qk]" pane-specification-id="0" type-v2="color" />
+          <zone h="7500" id="8" w="25000" x="1250" y="89250" name="League Shot Chart" param="[federated.nbashots0001].[usr:Calculation_PPS:qk]" leg-item-layout="horz" pane-specification-id="0" type-v2="color" />
           <zone h="6250" id="9" w="28333" x="51250" y="14000" type-v2="text">
             <formatted-text>
               <run bold="true" fontsize="13">One player, shot by shot</run>
@@ -2719,10 +2830,10 @@
           <zone h="7000" id="10" w="18333" x="80417" y="13500" mode="dropdown" name="Player Shot Chart" param="[federated.nbashots0001].[none:player_name:nk]" type-v2="filter" />
           <zone h="67000" id="11" w="47500" x="51250" y="21250" param="/Users/kushpatel/Downloads/nba-shot-analysis/tableau/court_halfcourt.png" is-scaled="1" type-v2="bitmap" />
           <zone h="67000" id="12" w="47500" x="51250" y="21250" name="Player Shot Chart" show-title="false" />
-          <zone h="7500" id="13" w="25000" x="51250" y="89250" name="Player Shot Chart" param="[federated.nbashots0001].[none:Calculation_RESULT:nk]" pane-specification-id="0" type-v2="color" />
+          <zone h="7500" id="13" w="25000" x="51250" y="89250" name="Player Shot Chart" param="[federated.nbashots0001].[none:Calculation_RESULT:nk]" leg-item-layout="horz" pane-specification-id="0" type-v2="color" />
         </zone>
       </zones>
-      <simple-id uuid="{1F308A2B-5A97-4378-A70C-1B3E76B2CB9C}" />
+      <simple-id uuid="{A280AB0C-8A6F-4EA4-9022-76E532C3F72F}" />
     </dashboard>
     <dashboard name="Player Efficiency">
       <style />
@@ -2736,7 +2847,7 @@
           </zone>
           <zone h="5000" id="3" type-v2="text" w="98000" x="1000" y="6000">
             <formatted-text>
-              <run fontcolor="#555555" fontsize="11">Points over expected = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.</run>
+              <run fontcolor="#555555" fontsize="11">Points over expected (POE) = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.</run>
             </formatted-text>
           </zone>
           <zone h="4500" id="4" mode="dropdown" name="Shot-Making Ranking" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
@@ -2745,7 +2856,7 @@
           <zone h="43500" id="7" name="Volume vs Efficiency" w="49000" x="50500" y="56000" />
         </zone>
       </zones>
-      <simple-id uuid="{5E376FD0-8861-4CC7-A5D7-90C948A64F57}" />
+      <simple-id uuid="{B050F78A-DF2D-44A2-8E83-C03FC671B07C}" />
     </dashboard>
     <dashboard name="Team Shot Diet">
       <style />
@@ -2763,11 +2874,12 @@
             </formatted-text>
           </zone>
           <zone h="4500" id="4" mode="dropdown" name="Team Diet vs Efficiency" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
-          <zone h="87500" id="5" name="Team Diet vs Efficiency" w="54000" x="500" y="12000" />
-          <zone h="87500" id="6" name="Team Shot Mix" w="44000" x="55500" y="12000" />
+          <zone h="4000" id="5" leg-item-layout="horz" name="Team Shot Mix" pane-specification-id="0" param="[federated.nbashots0001].[none:zone_group:nk]" show-title="false" type-v2="color" w="99000" x="500" y="12000" />
+          <zone h="83500" id="6" name="Team Diet vs Efficiency" w="54000" x="500" y="16000" />
+          <zone h="83500" id="7" name="Team Shot Mix" w="44000" x="55500" y="16000" />
         </zone>
       </zones>
-      <simple-id uuid="{5675755B-9BA7-4774-AC9D-32ACDEC54050}" />
+      <simple-id uuid="{6AF731E6-6244-4EEB-8D5C-889FF05E0122}" />
     </dashboard>
     <dashboard name="Hypothesis Tests">
       <style />
@@ -2784,14 +2896,14 @@
               <run fontcolor="#555555" fontsize="11">Late-game 3P% drops 3.7 points (95% CI -4.2 to -3.3), confirmed with a game-clustered bootstrap, a within-player paired test and logistic regression. A corner 3 is worth 0.33 more points per shot than a mid-range jumper.</run>
             </formatted-text>
           </zone>
-          <zone h="13500" id="4" name="Late-Game KPI" w="34000" x="500" y="13000" />
+          <zone h="13500" id="4" name="Late-Game KPI" w="59000" x="500" y="13000" />
           <zone h="37500" id="5" name="3P% by Minute" w="59000" x="500" y="27000" />
           <zone h="51500" id="6" name="Corner 3 vs Mid-Range FG%" w="19000" x="60500" y="13000" />
           <zone h="51500" id="7" name="Corner 3 vs Mid-Range PPS" w="19000" x="80500" y="13000" />
           <zone h="34500" id="8" name="Test Results" w="99000" x="500" y="65000" />
         </zone>
       </zones>
-      <simple-id uuid="{DC75A11F-271E-4E59-AF09-293616E38424}" />
+      <simple-id uuid="{3A600F4D-2343-4FF4-9218-10386C3D697C}" />
     </dashboard>
   </dashboards>
   <windows source-height="30">
@@ -2816,7 +2928,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{670876B4-623E-4CC8-A474-6AA7FD855F80}" />
+      <simple-id uuid="{74BAFE1A-FC8A-4D5A-9EE4-B3AFC31A3AEA}" />
     </window>
     <window class="worksheet" name="PPS by Zone">
       <cards>
@@ -2839,7 +2951,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{5600E90B-E539-43AA-8796-D400A3CDE164}" />
+      <simple-id uuid="{B6F41D07-6034-4796-9C56-592126891EB3}" />
     </window>
     <window class="worksheet" name="Shot Mix Trend">
       <cards>
@@ -2862,7 +2974,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{4772CA9C-EDC3-403C-8AED-1A1ED6FAE068}" />
+      <simple-id uuid="{0167348D-28C8-45D2-8BEA-55087F7C10B5}" />
     </window>
     <window class="worksheet" name="Three-Point Rate by Month">
       <cards>
@@ -2885,7 +2997,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{96DF1C06-8CC1-4C6C-9AA5-9276707B2C24}" />
+      <simple-id uuid="{F4603729-3582-4479-8DD6-8D6BF765F342}" />
     </window>
     <window class="worksheet" name="League Shot Chart">
       <cards>
@@ -2908,7 +3020,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{8A95C092-0E74-4E2D-AC2D-CCD9125142A5}" />
+      <simple-id uuid="{CB148EF5-B419-4D7A-82E7-31F93D483A65}" />
     </window>
     <window class="worksheet" name="Player Shot Chart">
       <cards>
@@ -2931,7 +3043,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{9FEA0B39-459B-4F36-9999-FE4D8FD7FBF4}" />
+      <simple-id uuid="{CC8C621C-DBA9-4EBF-B58B-2AE56269E3FA}" />
     </window>
     <window class="worksheet" name="Player Leaderboard">
       <cards>
@@ -2954,7 +3066,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{3DF6A661-BAAD-4A76-A5D4-F6B700E9FFF3}" />
+      <simple-id uuid="{375460B8-3795-45EE-A6D6-5E49264A3E0F}" />
     </window>
     <window class="worksheet" name="Shot-Making Ranking">
       <cards>
@@ -2977,7 +3089,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{F0407FC6-5B5D-406C-A4D4-FE38763BAEE5}" />
+      <simple-id uuid="{CC122C5C-24FA-476A-9423-0F4A942855B4}" />
     </window>
     <window class="worksheet" name="Volume vs Efficiency">
       <cards>
@@ -3000,7 +3112,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{1D5C9A29-2CFB-4C7C-B304-4A8EF0F28ACF}" />
+      <simple-id uuid="{0CB3D1F1-72F2-4482-A24B-AB9CF49EB620}" />
     </window>
     <window class="worksheet" name="Team Diet vs Efficiency">
       <cards>
@@ -3023,7 +3135,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{08AB0559-7ABC-417F-8842-314BC659E040}" />
+      <simple-id uuid="{E6458298-5CC8-4959-B4D1-FB3A1658DC95}" />
     </window>
     <window class="worksheet" name="Team Shot Mix">
       <cards>
@@ -3046,7 +3158,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{85BCB0C8-1845-4241-930D-637747E4A41C}" />
+      <simple-id uuid="{71B25B42-C780-465F-B65F-71C092BF83DD}" />
     </window>
     <window class="worksheet" name="Late-Game KPI">
       <cards>
@@ -3069,7 +3181,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{78824551-D0FB-438B-8A7F-64E4831413E1}" />
+      <simple-id uuid="{32A73B7E-4BC0-44DF-91F9-F141E6C355FC}" />
     </window>
     <window class="worksheet" name="3P% by Minute">
       <cards>
@@ -3092,7 +3204,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{32F93BA5-CE1A-4E6D-8DC2-A87404C0AA06}" />
+      <simple-id uuid="{9ED97477-0BE9-460C-AD6F-B89E338A081B}" />
     </window>
     <window class="worksheet" name="Corner 3 vs Mid-Range FG%">
       <cards>
@@ -3115,7 +3227,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{EF3458ED-98F3-44B8-B081-10DDBB0A93DB}" />
+      <simple-id uuid="{285D381A-FA92-4D3B-BD7A-BFCF76694300}" />
     </window>
     <window class="worksheet" name="Corner 3 vs Mid-Range PPS">
       <cards>
@@ -3138,7 +3250,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{7D8C07F7-15D7-4E67-BCEB-1A2689BF6E6E}" />
+      <simple-id uuid="{69EFCC5F-85A3-4AE0-ABB4-DBE9C7C1579D}" />
     </window>
     <window class="worksheet" name="Test Results">
       <cards>
@@ -3161,7 +3273,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{7830D42B-5DFE-460B-A7EE-C71444D48FC4}" />
+      <simple-id uuid="{B7DF3DBB-92B8-4CCB-846A-632E394CD2A3}" />
     </window>
     <window class="dashboard" maximized="true" name="League Overview">
       <viewpoints>
@@ -3179,7 +3291,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{901CF127-089C-4A1C-9C6C-5F075303E7BC}" />
+      <simple-id uuid="{3E673E16-3960-4F9E-868E-B86E544422F7}" />
     </window>
     <window class="dashboard" maximized="true" name="Shot Charts">
       <viewpoints>
@@ -3191,7 +3303,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{3F978141-A9BF-4127-B9E5-8D74C0B03309}" />
+      <simple-id uuid="{5A122140-BEF0-45ED-A326-C674BFB676C2}" />
     </window>
     <window class="dashboard" maximized="true" name="Player Efficiency">
       <viewpoints>
@@ -3202,7 +3314,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{4FA4EB14-6495-4CDA-AD48-A828B4045740}" />
+      <simple-id uuid="{BF5BB976-1D7B-4B3B-87B2-0576BFC6CE20}" />
     </window>
     <window class="dashboard" maximized="true" name="Team Shot Diet">
       <viewpoints>
@@ -3214,7 +3326,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{53004B99-4ABC-4495-BD1D-F85949FECBDA}" />
+      <simple-id uuid="{89B4D7C6-D9FA-41B8-BC35-21860AA8D30F}" />
     </window>
     <window class="dashboard" maximized="true" name="Hypothesis Tests">
       <viewpoints>
@@ -3235,7 +3347,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{8F913FED-37FA-4D61-8B9E-D7F53FAB7A29}" />
+      <simple-id uuid="{49CEB93B-B9E1-4B03-8B8C-FFFFABEB4509}" />
     </window>
   </windows>
 </workbook>
