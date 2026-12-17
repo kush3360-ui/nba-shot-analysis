@@ -24,10 +24,8 @@ public link is exactly what a portfolio needs.
 It has both data connections, the calculated fields, 16 worksheets and the 5 dashboards
 described below, with linked Season filters and the court image under both shot charts.
 
-**Status (2026-12-17):** the workbook opens without errors in Tableau Desktop 2026.3
-(Free Edition), and League Overview, Player Efficiency, Team Shot Diet and Hypothesis
-Tests were checked there. The latest changes (court image and layout on Shot Charts,
-readable field names, p-value text) have not been opened in Tableau yet.
+**Status (2026-12-17):** the workbook opens without errors in Tableau Desktop 2026.3, and
+all 5 dashboards were checked there against the SQL and R numbers.
 
 1. Double-click `tableau/NBA_Shot_Efficiency.twb`. The file stores full paths to the CSVs
    and the court image, so if you move the project folder, run
