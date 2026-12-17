@@ -166,7 +166,7 @@ Overview, Shot Charts, Player Efficiency, Team Shot Diet and Hypothesis Tests.
 - Ran A/B and hypothesis tests in R (two-proportion z-tests, game-clustered
   bootstrap, paired t-tests, logistic regression). Showed late-game 3P% falls
   3.7 points (95% CI −4.2 to −3.3) even when each player is compared with himself.
-- Built a 5-dashboard interactive Tableau Public report with hexbin shot charts
+- Published a 5-dashboard interactive Tableau Public report with hexbin shot charts
   on a to-scale court, LOD-based player rankings and the R test results.
 
 ## Repository layout
