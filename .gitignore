@@ -12,3 +12,4 @@ exports/r/
 .RData
 .Rapp.history
 *.twbr
+*.hyper

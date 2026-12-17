@@ -140,7 +140,11 @@ time; it has no defender distance, so shot quality is approximated by zone and d
 
 ## Tableau dashboard
 
-**Dashboard:** _Tableau Public link coming once published._
+**Live dashboard:** [NBA Shot Efficiency on Tableau Public](https://public.tableau.com/shared/47X7Z57CB)
+
+![League Overview](figures/tableau_league_overview_preview.jpg)
+![Shot Charts](figures/tableau_shot_charts_preview.jpg)
+![Team Shot Diet](figures/tableau_team_shot_diet_preview.jpg)
 
 `exports/tableau/nba_shots.csv` is one wide row per shot (1,089,147 rows), with
 the league-average `expected_points` attached for "points over expected".
