@@ -146,7 +146,8 @@ time; it has no defender distance, so shot quality is approximated by zone and d
 the league-average `expected_points` attached for "points over expected".
 `tableau/court_halfcourt.png` is a to-scale half court drawn in R in the shot
 data's own coordinates, so shot charts sit exactly on the court lines.
-**[docs/tableau_build_guide.md](docs/tableau_build_guide.md)** walks through the
+`tableau/NBA_Shot_Efficiency.twb` is a ready-to-open workbook generated as Tableau XML by
+`tableau/build_workbook.py`, and **[docs/tableau_build_guide.md](docs/tableau_build_guide.md)** walks through the
 data connection, ~25 calculated fields (eFG%, LOD expressions for league
 baselines and qualification, hexbin shot charts), and 5 dashboards: League
 Overview, Shot Charts, Player Efficiency, Team Shot Diet and Hypothesis Tests.
@@ -169,7 +170,7 @@ Overview, Shot Charts, Player Efficiency, Team Shot Diet and Hypothesis Tests.
 ```
 etl/            extract.py, transform.py, load.py, export.py
 docs/           Tableau build guide
-tableau/        court background image for shot charts
+tableau/        workbook generator, generated .twb, court background image
 sql/            schema.sql, analysis/01-07 *.sql
 analysis_r/     R hypothesis / A/B tests (run_all.R), court image (make_court_image.R)
 figures/        charts from the R tests
