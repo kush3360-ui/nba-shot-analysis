@@ -5,9 +5,9 @@ them better than expected? This project pulls every regular-season field-goal
 attempt from the last five seasons (**1.09 million shots, 2021-22 to 2025-26**),
 cleans it with a Python/pandas ETL pipeline, loads it into a SQL star schema
 in DuckDB, and answers the questions with SQL (CTEs and window functions).
-Hypothesis tests in R and a Power BI dashboard build on the exported tables.
+Hypothesis and A/B tests run in R, and an interactive Tableau Public dashboard presents the results.
 
-**Stack:** Python · pandas · nba_api · DuckDB (SQL) · R (data.table, ggplot2) · Power BI
+**Stack:** Python · pandas · nba_api · DuckDB (SQL) · R (data.table, ggplot2) · Tableau
 
 ## Pipeline
 
@@ -15,7 +15,7 @@ Hypothesis tests in R and a Power BI dashboard build on the exported tables.
 stats.nba.com ──extract.py──▶ data/raw/*.parquet        150 team-season pulls, cached + resumable
               ──transform.py▶ data/processed/*.parquet   dedupe, validate, type, derive features, flag issues
               ──load.py─────▶ data/nba_shots.duckdb      star schema (fact_shots + 4 dimensions)
-              ──export.py───▶ exports/analysis|powerbi|r CSVs for the SQL results, Power BI and R
+              ──export.py───▶ exports/analysis|tableau|r CSVs for the SQL results, Tableau and R
 ```
 
 ```bash
@@ -138,29 +138,42 @@ Power check: the test could detect a gap as small as 0.9 pts at 80% power, so th
 **Limitations:** the shot data has no score margin, so "late game" is time-based, not true clutch
 time; it has no defender distance, so shot quality is approximated by zone and distance.
 
-## Power BI dashboard (browser version)
+## Tableau dashboard
 
-Power BI Desktop is Windows-only, so the dashboard is built at app.powerbi.com.
-`etl/export_powerbi_web.py` turns the database into
-`exports/powerbi_web/nba_shot_dashboard_model.xlsx`: a 10-table star schema,
-pre-aggregated so every table fits under Excel's row limit (the Shots fact table
-still sums back to all 1,089,147 attempts), plus 2 ft court-cell tables for shot charts
-and the R test results. **[docs/powerbi_web_build_guide.md](docs/powerbi_web_build_guide.md)**
-walks through the upload, relationships, ~30 DAX measures (eFG%, points over
-expected, RANKX), and a 5-page layout: League Overview, Shot Charts, Player
-Efficiency, Team Shot Diet and Hypothesis Tests.
+**Dashboard:** _Tableau Public link coming once published._
 
-The full-detail CSVs in `exports/powerbi/` remain for Power BI Desktop on Windows.
+`exports/tableau/nba_shots.csv` is one wide row per shot (1,089,147 rows), with
+the league-average `expected_points` attached for "points over expected".
+`tableau/court_halfcourt.png` is a to-scale half court drawn in R in the shot
+data's own coordinates, so shot charts sit exactly on the court lines.
+**[docs/tableau_build_guide.md](docs/tableau_build_guide.md)** walks through the
+data connection, ~25 calculated fields (eFG%, LOD expressions for league
+baselines and qualification, hexbin shot charts), and 5 dashboards: League
+Overview, Shot Charts, Player Efficiency, Team Shot Diet and Hypothesis Tests.
+
+## Résumé bullets
+
+- Built a Python/pandas ETL pipeline that pulls, cleans and validates 1.09M NBA
+  shot attempts from the NBA Stats API and loads them into a DuckDB star schema.
+- Wrote SQL analyses with CTEs and window functions (LAG, RANK, PERCENT_RANK,
+  rolling frames) to measure efficiency by zone, player and season, including a
+  "points over expected" shot-making model.
+- Ran A/B and hypothesis tests in R (two-proportion z-tests, game-clustered
+  bootstrap, paired t-tests, logistic regression). Showed late-game 3P% falls
+  3.7 points (95% CI −4.2 to −3.3) even when each player is compared with himself.
+- Built a 5-dashboard interactive Tableau Public report with hexbin shot charts
+  on a to-scale court, LOD-based player rankings and the R test results.
 
 ## Repository layout
 
 ```
-etl/            extract.py, transform.py, load.py, export.py, export_powerbi_web.py
-docs/           Power BI build guide
+etl/            extract.py, transform.py, load.py, export.py
+docs/           Tableau build guide
+tableau/        court background image for shot charts
 sql/            schema.sql, analysis/01-07 *.sql
-analysis_r/     R hypothesis / A/B tests (run_all.R)
+analysis_r/     R hypothesis / A/B tests (run_all.R), court image (make_court_image.R)
 figures/        charts from the R tests
-exports/        analysis/ and stats/ (committed), powerbi/ and r/ (generated, git-ignored)
+exports/        analysis/ and stats/ (committed), tableau/ and r/ (generated, git-ignored)
 data/           raw, processed and the DuckDB file (generated, git-ignored)
 run_pipeline.py one command to rebuild everything
 ```

@@ -5,8 +5,7 @@ data/processed/
 data/*.duckdb
 data/*.duckdb.wal
 data/*.log
-exports/powerbi/
+exports/tableau/*.csv
 exports/r/
 .DS_Store
 .Rhistory
-exports/powerbi_web/

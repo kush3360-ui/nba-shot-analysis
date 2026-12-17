@@ -6,7 +6,7 @@
 import argparse
 import logging
 
-from etl import export, export_powerbi_web, extract, load, transform
+from etl import export, extract, load, transform
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)-9s %(message)s")
@@ -19,4 +19,3 @@ if __name__ == "__main__":
     transform.main()
     load.main()
     export.main()
-    export_powerbi_web.main()
