@@ -9,3 +9,6 @@ exports/tableau/*.csv
 exports/r/
 .DS_Store
 .Rhistory
+.RData
+.Rapp.history
+*.twbr

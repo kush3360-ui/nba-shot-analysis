@@ -76,6 +76,16 @@ STAT_COLS = {
 
 PCT, PPS3, INT = "p0.0%", "n#,##0.000", "n#,##0"
 
+CAPTIONS = {
+    "season": "Season", "player_name": "Player", "team_abbr": "Team", "zone_group": "Shot zone",
+    "minutes_left_in_period": "Minutes left in the 4th quarter", "game_date": "Game date",
+    "action_type": "Shot type", "shot_distance_ft": "Distance (ft)", "shot_id": "Shot ID",
+    "test_id": "Test", "question": "Question", "method": "Method", "value_a": "Group A", "value_b": "Group B",
+    "diff": "Effect", "ci_low": "95% CI low", "ci_high": "95% CI high", "effect_size": "Effect size",
+}
+# p-values as text, because 0.000 is misleading
+P_TEXT = ("Calculation_PTEXT", "p-value", 'IF [p_value] < 0.001 THEN "< 0.001" ELSE STR(ROUND([p_value], 3)) END')
+
 # --------------------------------------------------------------------------- calculated fields
 # key -> (caption, formula, datatype, role, type, default_format)
 C = {}
@@ -117,8 +127,8 @@ calc("REST", "Rest-of-Game 3P%",
      '/ SUM(IF [game_phase] = "Rest of game" AND [is_three] = 1 THEN 1 END)', fmt=PCT)
 calc("CHG", "Late-Game 3P% Change", f"{ref('LATE')} - {ref('REST')}", fmt="p+0.0%;-0.0%")
 calc("RESULT", "Result", 'IF [shot_made] = 1 THEN "Made" ELSE "Missed" END', "string", "dimension", "nominal")
-calc("HEXX", "Hex X", "HEXBINX([loc_x] / 15, [loc_y] / 15) * 15", "real", "dimension", "quantitative")
-calc("HEXY", "Hex Y", "HEXBINY([loc_x] / 15, [loc_y] / 15) * 15", "real", "dimension", "quantitative")
+calc("HEXX", "Hex X", "HEXBINX([loc_x] / 8, [loc_y] / 8) * 8", "real", "dimension", "quantitative")
+calc("HEXY", "Hex Y", "HEXBINY([loc_x] / 8, [loc_y] / 8) * 8", "real", "dimension", "quantitative")
 
 
 # --------------------------------------------------------------------------- field references
@@ -180,9 +190,19 @@ def datasource(parent, name, caption, directory, filename, cols, with_calcs):
         sub(rc, "column", datatype=dt, name=c, ordinal=i)
     sub(ds, "aliases", enabled="yes")
     for c, (dt, role, typ) in cols.items():
-        column_el(ds, c, dt, role, typ)
+        column_el(ds, c, dt, role, typ, CAPTIONS.get(c))
+    if not with_calcs:
+        column_el(ds, P_TEXT[0], "string", "dimension", "nominal", P_TEXT[1], P_TEXT[2])
     if with_calcs:
         add_calc_columns(ds)
+        for inst in (dim("zone_group"), dim("Calculation_RESULT")):   # palettes below refer to these
+            instance_el(ds, inst, cols)
+        rule = sub(sub(ds, "style"), "style-rule", element="mark")
+        for field, colors in (("[none:zone_group:nk]", ZONE_COLORS),
+                              ("[none:Calculation_RESULT:nk]", {"Made": "#1f4e79", "Missed": "#c9ced3"})):
+            e = sub(rule, "encoding", attr="color", field=field, type="palette")
+            for value, color in colors.items():
+                sub(sub(e, "map", to=color), "bucket").text = f'"{value}"'
     return ds
 
 
@@ -192,83 +212,97 @@ WORKSHEETS: list[dict] = []
 
 def sheet(name, rows=None, cols=None, mark="Automatic", ds=DS, color=None, size=None, text=None,
           label=None, detail=(), tooltip=(), filters=(), sort=None, measure_names=None,
-          show_labels=False):
+          show_labels=False, axes=None, ramp=None, mark_size=None, widths=None):
     WORKSHEETS.append(dict(name=name, rows=rows or [], cols=cols or [], mark=mark, ds=ds, color=color,
                            size=size, text=text, label=label, detail=list(detail), tooltip=list(tooltip),
                            filters=list(filters), sort=sort, measure_names=measure_names,
-                           show_labels=show_labels))
+                           show_labels=show_labels, axes=axes or {}, ramp=ramp, mark_size=mark_size, widths=widths or {}))
 
 
-def f_members(inst, members):
-    return ("members", inst, members)
+# A filter is (kind, instance, value, group). Sheets that share a group number
+# share one linked filter, so a dashboard's Season menu drives all its charts.
+def f_members(inst, members, group=None):
+    return ("members", inst, members, group)
 
 
-def f_all(inst):
-    return ("all", inst, None)
+def f_all(inst, group=None):
+    return ("all", inst, None, group)
 
 
-def f_min(inst, value):
-    return ("min", inst, value)
+def f_min(inst, value, group=None):
+    return ("min", inst, value, group)
+
+
+def season(group, only=None):
+    return f_members(dim("season"), [only], group) if only else f_all(dim("season"), group)
 
 
 ZONE_ORDER = ["Rim (Restricted Area)", "Paint (Non-RA)", "Mid-Range", "Corner 3", "Above the Break 3"]
-ALL_SEASONS = f_all(dim("season"))
+OVERVIEW, CHARTS, PLAYERS, TEAMS = season(2), season(3), season(4, "2025-26"), season(5, "2025-26")
+ZONE_COLORS = dict(zip(ZONE_ORDER, ["#1f4e79", "#5b8db8", "#c0392b", "#e08e0b", "#2e8b57"]))
+RAMP = ["#c0392b", "#e6a49c", "#e8e8e8", "#8fb0cf", "#1f4e79"]   # red (poor) -> grey -> navy (good)
+COURT_X, COURT_Y = (-250, 250), (-47.5, 422.5)                    # extent of court_halfcourt.png
 
 # Page 1: League Overview
 sheet("KPI Tiles", cols=[":Measure Names"], mark="Text", text="Multiple Values",
-      measure_names=[usr(k) for k in ["FGA", "FGP", "EFG", "PPS", "TPR"]], filters=[ALL_SEASONS])
+      measure_names=[usr(k) for k in ["FGA", "FGP", "EFG", "PPS", "TPR"]], filters=[OVERVIEW])
 sheet("PPS by Zone", rows=[dim("zone_group")], cols=[usr("PPS")], mark="Bar", color=dim("zone_group"),
       label=usr("PPS"), tooltip=[usr("FGA"), usr("FGP")], sort=("manual", dim("zone_group"), ZONE_ORDER),
-      filters=[ALL_SEASONS], show_labels=True)
+      filters=[OVERVIEW], show_labels=True)
 sheet("Shot Mix Trend", cols=[dim("season")], rows=[usr("SHARE")], mark="Line", color=dim("zone_group"),
       tooltip=[usr("FGA")], sort=("manual", dim("zone_group"), ZONE_ORDER))
 sheet("Three-Point Rate by Month", cols=["tmn:game_date:qk"], rows=[usr("TPR")], mark="Line",
-      tooltip=[usr("FGA")])
+      tooltip=[usr("FGA")], filters=[OVERVIEW], axes={usr("TPR"): ("rows", 0.34, 0.46)})
 
-# Page 2: Shot Charts
+# Page 2: Shot Charts (cells with under 50 attempts are too noisy to colour)
 sheet("League Shot Chart", cols=[cdim("Calculation_HEXX")], rows=[cdim("Calculation_HEXY")], mark="Circle",
-      size=usr("FGA"), color=usr("PPS"), tooltip=[usr("FGP")], filters=[ALL_SEASONS])
+      size=usr("FGA"), color=usr("PPS"), tooltip=[usr("FGP")], filters=[CHARTS, f_min(usr("FGA"), 50)],
+      axes={cdim("Calculation_HEXX"): ("cols", *COURT_X), cdim("Calculation_HEXY"): ("rows", *COURT_Y)},
+      ramp=(usr("PPS"), 0.6, 1.0, 1.4), mark_size=2.5)
 sheet("Player Shot Chart", cols=[sm("loc_x")], rows=[sm("loc_y")], mark="Circle",
-      color=dim("Calculation_RESULT"), detail=[dim("shot_id")],
-      tooltip=[dim("action_type"), sm("shot_distance_ft")],
-      filters=[f_members(dim("player_name"), ["Stephen Curry"]),
-               f_min(cdim("Calculation_CAREER"), 2000), ALL_SEASONS])
+      color=dim("Calculation_RESULT"), detail=[dim("shot_id"), dim("action_type")],
+      tooltip=[sm("shot_distance_ft")],
+      filters=[CHARTS, f_members(dim("player_name"), ["Stephen Curry"])],
+      axes={sm("loc_x"): ("cols", *COURT_X), sm("loc_y"): ("rows", *COURT_Y)}, mark_size=0.5)
 
 # Page 3: Player Efficiency
 QUAL = f_members(dim("Calculation_QUAL"), [True])
 sheet("Player Leaderboard", rows=[dim("player_name")], cols=[":Measure Names"], mark="Text",
       text="Multiple Values", measure_names=[usr(k) for k in ["FGA", "EFG", "PPS", "POE", "POE100"]],
-      filters=[QUAL, f_members(dim("season"), ["2025-26"])],
-      sort=("computed", dim("player_name"), usr("POE")))
-sheet("Top Shot-Makers", rows=[dim("player_name")], cols=[usr("POE")], mark="Bar", color=usr("POE"),
-      label=usr("POE"), tooltip=[usr("FGA"), usr("EFG")], filters=[QUAL, ALL_SEASONS],
-      sort=("computed", dim("player_name"), usr("POE")), show_labels=True)
+      filters=[QUAL, PLAYERS], sort=("computed", dim("player_name"), usr("POE")))
+sheet("Shot-Making Ranking", rows=[dim("player_name")], cols=[usr("POE")], mark="Bar", color=usr("POE"),
+      label=usr("POE"), tooltip=[usr("FGA"), usr("EFG")], filters=[QUAL, PLAYERS],
+      sort=("computed", dim("player_name"), usr("POE")), show_labels=True, ramp=(usr("POE"), -150, 0, 150))
 sheet("Volume vs Efficiency", cols=[usr("TPR")], rows=[usr("EFG")], mark="Circle", size=usr("FGA"),
-      detail=[dim("player_name")], tooltip=[usr("PPS"), usr("POE")], filters=[QUAL, ALL_SEASONS])
+      detail=[dim("player_name")], tooltip=[usr("PPS"), usr("POE")], filters=[QUAL, PLAYERS],
+      axes={usr("EFG"): ("rows", 0.40, 0.75)})
 
 # Page 4: Team Shot Diet
 sheet("Team Diet vs Efficiency", cols=[usr("RIM3")], rows=[usr("PPS")], mark="Circle",
-      detail=[dim("team_abbr")], label=dim("team_abbr"), tooltip=[usr("PPSVL")], filters=[ALL_SEASONS],
-      show_labels=True)
+      label=dim("team_abbr"), tooltip=[usr("PPSVL")], filters=[TEAMS], show_labels=True,
+      axes={usr("RIM3"): ("cols", 0.55, 0.85), usr("PPS"): ("rows", 0.98, 1.20)})
 sheet("Team Shot Mix", rows=[dim("team_abbr")], cols=[usr("SHARE")], mark="Bar", color=dim("zone_group"),
-      tooltip=[usr("FGA")], sort=("manual", dim("zone_group"), ZONE_ORDER), filters=[ALL_SEASONS])
+      tooltip=[usr("FGA")], sort=("manual", dim("zone_group"), ZONE_ORDER), filters=[TEAMS],
+      axes={usr("SHARE"): ("cols", 0, 1)})
 
 # Page 5: Hypothesis Tests
+PERIOD4 = f_members(dim("period", True), [4])
+ONLY_THREES = f_members(dim("is_three", True), [1])
+TWO_ZONES = f_members(dim("zone_group"), ["Corner 3", "Mid-Range"])
 sheet("Late-Game KPI", cols=[":Measure Names"], mark="Text", text="Multiple Values",
       measure_names=[usr(k) for k in ["LATE", "REST", "CHG"]])
-sheet("3P% by Minute", cols=[dim("minutes_left_in_period", ordinal=True)], rows=[usr("FGP")], mark="Line",
-      tooltip=[usr("FGA")], label=usr("FGP"), show_labels=True,
-      filters=[f_members(dim("period", True), [4]), f_members(dim("is_three", True), [1])],
-      sort=("natural", dim("minutes_left_in_period", True), "DESC"))
+sheet("3P% by Minute", cols=[dim("minutes_left_in_period", True)], rows=[usr("TPP")], mark="Line",
+      tooltip=[usr("TPA")], label=usr("TPP"), show_labels=True, filters=[PERIOD4, ONLY_THREES],
+      sort=("manual", dim("minutes_left_in_period", True), list(range(11, -1, -1))),
+      axes={usr("TPP"): ("rows", 0.26, 0.39)})
 sheet("Corner 3 vs Mid-Range FG%", cols=[dim("zone_group")], rows=[usr("FGP")], mark="Bar",
-      color=dim("zone_group"), label=usr("FGP"), show_labels=True,
-      filters=[f_members(dim("zone_group"), ["Mid-Range", "Corner 3"])])
+      color=dim("zone_group"), label=usr("FGP"), show_labels=True, filters=[TWO_ZONES])
 sheet("Corner 3 vs Mid-Range PPS", cols=[dim("zone_group")], rows=[usr("PPS")], mark="Bar",
-      color=dim("zone_group"), label=usr("PPS"), show_labels=True,
-      filters=[f_members(dim("zone_group"), ["Mid-Range", "Corner 3"])])
-sheet("Test Results", ds=DS2, rows=[dim("test_id"), dim("question"), dim("method")], cols=[":Measure Names"],
+      color=dim("zone_group"), label=usr("PPS"), show_labels=True, filters=[TWO_ZONES])
+sheet("Test Results", ds=DS2, rows=[dim("test_id"), dim("question"), dim("method"), dim(P_TEXT[0])], cols=[":Measure Names"],
       mark="Text", text="Multiple Values",
-      measure_names=[sm(c) for c in ["value_a", "value_b", "diff", "ci_low", "ci_high", "p_value", "effect_size"]])
+      measure_names=[sm(c) for c in ["value_a", "value_b", "diff", "ci_low", "ci_high", "effect_size"]],
+      widths={dim("test_id"): 45, dim("question"): 400, dim("method"): 270, dim(P_TEXT[0]): 60})
 
 
 def literal(v):
@@ -285,6 +319,10 @@ def instance_el(parent, inst, ds_cols):
     typ = {"nk": "nominal", "ok": "ordinal", "qk": "quantitative"}[suffix]
     sub(parent, "column-instance", column=f"[{col}]", derivation=derivation, name=f"[{inst}]",
         pivot="key", type=typ)
+
+
+def simple_id(parent):
+    sub(parent, "simple-id", uuid="{" + str(uuid.uuid4()).upper() + "}")
 
 
 def build_worksheet(parent, ws):
@@ -308,35 +346,13 @@ def build_worksheet(parent, ws):
     deps = sub(view, "datasource-dependencies", datasource=ds)
     cols = SHOT_COLS if ds == DS else STAT_COLS
     for c, (dt, role, typ) in cols.items():
-        column_el(deps, c, dt, role, typ)
+        column_el(deps, c, dt, role, typ, CAPTIONS.get(c))
     if ds == DS:
         add_calc_columns(deps)
+    else:
+        column_el(deps, P_TEXT[0], "string", "dimension", "nominal", P_TEXT[1], P_TEXT[2])
     for inst in used:
         instance_el(deps, inst, cols)
-
-    for kind, inst, val in ws["filters"]:
-        if kind == "members":
-            f = sub(view, "filter", **{"class": "categorical"}, column=q(ds, inst))
-            g = sub(f, "groupfilter", function="union")
-            g.set("user:ui-domain", "database")
-            g.set("user:ui-enumeration", "inclusive")
-            g.set("user:ui-marker", "enumerate")
-            for m in val:
-                sub(g, "groupfilter", function="member", level=f"[{inst}]", member=literal(m))
-        elif kind == "all":
-            f = sub(view, "filter", **{"class": "categorical"}, column=q(ds, inst))
-            g = sub(f, "groupfilter", function="level-members", level=f"[{inst}]")
-            g.set("user:ui-enumeration", "all")
-            g.set("user:ui-marker", "enumerate")
-        elif kind == "min":
-            f = sub(view, "filter", **{"class": "quantitative"}, column=q(ds, inst), **{"included-values": "in-range"})
-            sub(f, "min").text = str(val)
-    if ws["measure_names"]:
-        f = sub(view, "filter", **{"class": "categorical"}, column=f"[{ds}].[:Measure Names]")
-        g = sub(f, "groupfilter", function="union")
-        g.set("user:op", "manual")
-        for m in ws["measure_names"]:
-            sub(g, "groupfilter", function="member", level="[:Measure Names]", member=f'"{q(ds, m)}"')
 
     if ws["sort"]:
         kind, inst, arg = ws["sort"]
@@ -344,11 +360,43 @@ def build_worksheet(parent, ws):
             ms = sub(view, "manual-sort", column=q(ds, inst), direction="ASC")
             d = sub(ms, "dictionary")
             for b in arg:
-                sub(d, "bucket").text = f'"{b}"'
-        elif kind == "computed":
+                sub(d, "bucket").text = literal(b)
+        else:
             sub(view, "computed-sort", column=q(ds, inst), direction="DESC", using=q(ds, arg))
-        elif kind == "natural":
-            sub(view, "natural-sort", column=q(ds, inst), direction=arg)
+
+    for kind, inst, val, group in ws["filters"]:
+        link = {"filter-group": group}
+        if kind == "members":
+            f = sub(view, "filter", **{"class": "categorical"}, column=q(ds, inst), **link)
+            if len(val) > 1:
+                parent_g = sub(f, "groupfilter", function="union")
+            else:
+                parent_g = f
+            for m in val:
+                g = sub(parent_g, "groupfilter", function="member", level=f"[{inst}]", member=literal(m))
+            top = g if len(val) == 1 else parent_g
+            top.set("user:ui-domain", "database")
+            top.set("user:ui-enumeration", "inclusive")
+            top.set("user:ui-marker", "enumerate")
+        elif kind == "all":
+            f = sub(view, "filter", **{"class": "categorical"}, column=q(ds, inst), **link)
+            g = sub(f, "groupfilter", function="level-members", level=f"[{inst}]")
+            g.set("user:ui-enumeration", "all")
+            g.set("user:ui-marker", "enumerate")
+        elif kind == "min":
+            f = sub(view, "filter", **{"class": "quantitative"}, column=q(ds, inst),
+                    **{"included-values": "in-range"}, **link)
+            sub(f, "min").text = str(val)
+    if ws["measure_names"]:
+        f = sub(view, "filter", **{"class": "categorical"}, column=f"[{ds}].[:Measure Names]")
+        g = sub(f, "groupfilter", function="union")
+        g.set("user:op", "manual")
+        for m in ws["measure_names"]:
+            sub(g, "groupfilter", function="member", level="[:Measure Names]", member=f'"{q(ds, m)}"')
+        ms = sub(view, "manual-sort", column=f"[{ds}].[:Measure Names]", direction="ASC")
+        d = sub(ms, "dictionary")
+        for m in ws["measure_names"]:
+            sub(d, "bucket").text = f'"{q(ds, m)}"'
 
     slices = [f[1] for f in ws["filters"]]
     if slices or ws["measure_names"]:
@@ -359,7 +407,37 @@ def build_worksheet(parent, ws):
             sub(s, "column").text = f"[{ds}].[:Measure Names]"
     sub(view, "aggregation", value="true")
 
-    sub(table, "style")
+    style = sub(table, "style")
+    if ws["axes"]:
+        rule = sub(style, "style-rule", element="axis")
+        for inst, (scope, lo, hi) in ws["axes"].items():
+            sub(rule, "encoding", attr="space", **{"class": "0"}, field=q(ds, inst),
+                **{"field-type": "quantitative", "range-type": "fixed"}, max=hi, min=lo, scope=scope, type="space")
+            if "Shot Chart" in ws["name"]:              # the court image replaces the axes
+                sub(rule, "format", attr="display", **{"class": "0"}, field=q(ds, inst), scope=scope, value="false")
+    if ws["widths"]:
+        rule = sub(style, "style-rule", element="header")
+        for inst, px in ws["widths"].items():
+            sub(rule, "format", attr="width", field=q(ds, inst), value=px)
+    if ws["measure_names"] and not ws["rows"]:          # KPI tiles: big centred numbers
+        rule = sub(style, "style-rule", element="cell")
+        sub(rule, "format", attr="font-size", value="22")
+        sub(rule, "format", attr="text-align", value="center")
+    if "Shot Chart" in ws["name"]:
+        for element in ("gridline", "zeroline"):
+            rule = sub(style, "style-rule", element=element)
+            sub(rule, "format", attr="line-visibility", scope="cols", value="off")
+            sub(rule, "format", attr="line-visibility", scope="rows", value="off")
+        rule = sub(style, "style-rule", element="table")   # see-through, so the court shows underneath
+        sub(rule, "format", attr="background-color", value="#00000000")
+    if ws["ramp"]:
+        inst, lo, mid, hi = ws["ramp"]
+        rule = sub(style, "style-rule", element="mark")
+        e = sub(rule, "encoding", attr="color", center=mid, field=q(ds, inst), max=hi, min=lo,
+                type="custom-interpolated")
+        pal = sub(e, "color-palette", custom="true", name="", type="ordered-diverging")
+        for c in RAMP:
+            sub(pal, "color").text = c
     panes = sub(table, "panes")
     pane = sub(panes, "pane", **{"selection-relaxation-option": "selection-relaxation-allow"})
     pv = sub(pane, "view")
@@ -371,17 +449,20 @@ def build_worksheet(parent, ws):
     if ws["size"]:
         sub(enc, "size", column=q(ds, ws["size"]))
     if ws["text"] == "Multiple Values":
-        sub(enc, "text", column="[Multiple Values]")
+        sub(enc, "text", column=f"[{ds}].[Multiple Values]")
     if ws["label"]:
         sub(enc, "text", column=q(ds, ws["label"]))
     for d in ws["detail"]:
         sub(enc, "lod", column=q(ds, d))
     for t in ws["tooltip"]:
         sub(enc, "tooltip", column=q(ds, t))
-    if ws["show_labels"]:
+    if ws["show_labels"] or ws["mark_size"]:
         st = sub(pane, "style")
         r = sub(st, "style-rule", element="mark")
-        sub(r, "format", attr="mark-labels-show", value="true")
+        if ws["show_labels"]:
+            sub(r, "format", attr="mark-labels-show", value="true")
+        if ws["mark_size"]:
+            sub(r, "format", attr="size", value=ws["mark_size"])
 
     def shelf(items):
         parts = [f"[{ds}].[:Measure Names]" if i == ":Measure Names" else q(ds, i) for i in items]
@@ -389,7 +470,7 @@ def build_worksheet(parent, ws):
 
     sub(table, "rows").text = shelf(ws["rows"]) if ws["rows"] else None
     sub(table, "cols").text = shelf(ws["cols"]) if ws["cols"] else None
-    sub(w, "simple-id", uuid="{" + str(uuid.uuid4()).upper() + "}")
+    simple_id(w)
 
 
 # --------------------------------------------------------------------------- dashboards
@@ -400,13 +481,12 @@ DASHBOARDS = [
       ("Three-Point Rate by Month", 0, 63, 100, 37)],
      [("PPS by Zone", dim("season"))]),
     ("Shot Charts", "Shot charts: where efficiency lives",
-     "Bigger = more attempts, color = points per shot. Pick a player on the right (made = one color, missed = the other).",
-     [("League Shot Chart", 0, 12, 50, 88), ("Player Shot Chart", 50, 12, 50, 88)],
-     [("League Shot Chart", dim("season")), ("Player Shot Chart", dim("player_name"))]),
+     "Left: every shot in the league; bigger dots = more attempts, navy = more points per shot, red = fewer. Right: one player's shots.",
+     [("League Shot Chart", 0, 0, 0, 0), ("Player Shot Chart", 0, 0, 0, 0)], []),
     ("Player Efficiency", "Who makes shots better than expected?",
      "Points over expected = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.",
-     [("Top Shot-Makers", 0, 12, 50, 88), ("Player Leaderboard", 50, 12, 50, 44), ("Volume vs Efficiency", 50, 56, 50, 44)],
-     [("Top Shot-Makers", dim("season"))]),
+     [("Shot-Making Ranking", 0, 12, 50, 88), ("Player Leaderboard", 50, 12, 50, 44), ("Volume vs Efficiency", 50, 56, 50, 44)],
+     [("Shot-Making Ranking", dim("season"))]),
     ("Team Shot Diet", "Does a modern shot diet make a team efficient?",
      "Only weakly: across teams, the rim + 3 share of shots correlates with points per shot at r = 0.10 in 2025-26. Shot-making matters as much as selection.",
      [("Team Diet vs Efficiency", 0, 12, 55, 88), ("Team Shot Mix", 55, 12, 45, 88)],
@@ -417,6 +497,28 @@ DASHBOARDS = [
       ("Corner 3 vs Mid-Range PPS", 80, 13, 20, 52), ("Test Results", 0, 65, 100, 35)],
      []),
 ]
+
+
+def px_zone(root, zid, x, y, w, h, **attrs):
+    """Zone placed in pixels on the 1200 x 800 canvas (Tableau stores 1/100000ths)."""
+    return sub(root, "zone", h=round(h / 800 * 1e5), id=next(zid), w=round(w / 1200 * 1e5),
+               x=round(x / 1200 * 1e5), y=round(y / 800 * 1e5), **attrs)
+
+
+def shot_chart_zones(root, zid):
+    w, h, top = 570, 536, 170                       # 570:536 keeps the court's 500:470 proportions
+    court = str(ROOT / "tableau" / "court_halfcourt.png")
+    for x, chart, label, inst, legend in (
+            (15, "League Shot Chart", "League, by court location", dim("season"), usr("PPS")),
+            (615, "Player Shot Chart", "One player, shot by shot", dim("player_name"), dim("Calculation_RESULT"))):
+        t = px_zone(root, zid, x, 112, 340, 50, **{"type-v2": "text"})
+        sub(sub(t, "formatted-text"), "run", bold="true", fontsize="13").text = label
+        px_zone(root, zid, x + 350, 108, 220, 56, mode="dropdown", name=chart, param=q(DS, inst),
+                **{"type-v2": "filter"})
+        px_zone(root, zid, x, top, w, h, param=court, **{"is-scaled": "1", "type-v2": "bitmap"})
+        px_zone(root, zid, x, top, w, h, name=chart, **{"show-title": "false"})
+        px_zone(root, zid, x, top + h + 8, 300, 60, name=chart, param=q(DS, legend),
+                **{"pane-specification-id": "0", "type-v2": "color"})
 
 
 def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
@@ -436,11 +538,15 @@ def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
         ds = DS
         sub(root, "zone", h="4500", id=next(zid), mode="dropdown", name=sheet_name,
             param=q(ds, inst), **{"type-v2": "filter"}, w="18000", x=str(81000 - i * 19000), y="1000")
+    if name == "Shot Charts":
+        shot_chart_zones(root, zid)
+        tiles = []
     for sheet_name, x, y, w, h in tiles:
         yy = max(y, 11)
         hh = h - (yy - y)
         sub(root, "zone", h=str(int(hh * 1000) - 500), id=next(zid), name=sheet_name,
             w=str(int(w * 1000) - 1000), x=str(int(x * 1000) + 500), y=str(int(yy * 1000)))
+    simple_id(d)
 
 
 # --------------------------------------------------------------------------- windows
@@ -456,14 +562,16 @@ def build_windows(parent):
         e = sub(cards, "edge", name="top")
         for c, size in (("columns", "2147483647"), ("rows", "2147483647"), ("title", "31")):
             sub(sub(e, "strip", size=size), "card", type=c)
-        sub(w, "simple-id", uuid="{" + str(uuid.uuid4()).upper() + "}")
+        simple_id(w)
     for name, *_ in DASHBOARDS:
         w = sub(wins, "window", **{"class": "dashboard"}, maximized="true", name=name)
         vps = sub(w, "viewpoints")
         for sheet_name, *_ in next(d for d in DASHBOARDS if d[0] == name)[3]:
-            sub(vps, "viewpoint", name=sheet_name)
+            vp = sub(vps, "viewpoint", name=sheet_name)
+            if sheet_name not in ("Shot-Making Ranking", "Player Leaderboard"):   # long lists scroll
+                sub(vp, "zoom", type="entire-view")
         sub(w, "active", id="-1")
-        sub(w, "simple-id", uuid="{" + str(uuid.uuid4()).upper() + "}")
+        simple_id(w)
 
 
 def main() -> None:
@@ -472,6 +580,9 @@ def main() -> None:
         "source-platform": "mac", "version": "18.1",
         "xmlns:user": "http://www.tableausoftware.com/xml/user",
     })
+    manifest = sub(wb, "document-format-change-manifest")   # tells Tableau which tag names this file uses
+    for flag in ("SheetIdentifierTracking", "SortTagCleanup", "WindowsPersistSimpleIdentifiers"):
+        sub(manifest, flag)
     sub(wb, "preferences")
     dss = sub(wb, "datasources")
     datasource(dss, DS, DS_CAPTION, SHOTS_DIR, "nba_shots.csv", SHOT_COLS, with_calcs=True)

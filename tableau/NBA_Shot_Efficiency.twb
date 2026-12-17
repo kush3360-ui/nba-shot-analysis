@@ -1,13 +1,18 @@
 <?xml version='1.0' encoding='utf-8' ?>
 
 <workbook original-version="18.1" source-build="2024.2.0 (20242.24.0613.0130)" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <document-format-change-manifest>
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
   <preferences />
   <datasources>
     <datasource caption="NBA Shots" inline="true" name="federated.nbashots0001" version="18.1">
       <connection class="federated">
         <named-connections>
           <named-connection caption="nba_shots" name="textscan.nbashots0001">
-            <connection class="textscan" directory="/Users/kushpatel/nba-shot-analysis/exports/tableau" filename="nba_shots.csv" password="" server="" />
+            <connection class="textscan" directory="/Users/kushpatel/Downloads/nba-shot-analysis/exports/tableau" filename="nba_shots.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation connection="textscan.nbashots0001" name="nba_shots.csv" table="[nba_shots#csv]" type="table">
@@ -44,27 +49,27 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
-      <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-      <column datatype="string" name="[season]" role="dimension" type="nominal" />
+      <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+      <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
       <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-      <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+      <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
       <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-      <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-      <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+      <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+      <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
       <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
       <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
       <column datatype="string" name="[venue]" role="dimension" type="nominal" />
       <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
       <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
       <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-      <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-      <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+      <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+      <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
       <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
       <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
       <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-      <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+      <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
       <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-      <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+      <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
       <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
       <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
       <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -139,17 +144,48 @@
         <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
       </column>
       <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-        <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+        <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
       </column>
       <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-        <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+        <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
       </column>
+      <column-instance column="[zone_group]" derivation="None" name="[none:zone_group:nk]" pivot="key" type="nominal" />
+      <column-instance column="[Calculation_RESULT]" derivation="None" name="[none:Calculation_RESULT:nk]" pivot="key" type="nominal" />
+      <style>
+        <style-rule element="mark">
+          <encoding attr="color" field="[none:zone_group:nk]" type="palette">
+            <map to="#1f4e79">
+              <bucket>"Rim (Restricted Area)"</bucket>
+            </map>
+            <map to="#5b8db8">
+              <bucket>"Paint (Non-RA)"</bucket>
+            </map>
+            <map to="#c0392b">
+              <bucket>"Mid-Range"</bucket>
+            </map>
+            <map to="#e08e0b">
+              <bucket>"Corner 3"</bucket>
+            </map>
+            <map to="#2e8b57">
+              <bucket>"Above the Break 3"</bucket>
+            </map>
+          </encoding>
+          <encoding attr="color" field="[none:Calculation_RESULT:nk]" type="palette">
+            <map to="#1f4e79">
+              <bucket>"Made"</bucket>
+            </map>
+            <map to="#c9ced3">
+              <bucket>"Missed"</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
     </datasource>
     <datasource caption="Stat Tests" inline="true" name="federated.stattests001" version="18.1">
       <connection class="federated">
         <named-connections>
           <named-connection caption="hypothesis_test_results" name="textscan.stattests001">
-            <connection class="textscan" directory="/Users/kushpatel/nba-shot-analysis/exports/stats" filename="hypothesis_test_results.csv" password="" server="" />
+            <connection class="textscan" directory="/Users/kushpatel/Downloads/nba-shot-analysis/exports/stats" filename="hypothesis_test_results.csv" password="" server="" />
           </named-connection>
         </named-connections>
         <relation connection="textscan.stattests001" name="hypothesis_test_results.csv" table="[hypothesis_test_results#csv]" type="table">
@@ -175,23 +211,26 @@
         </relation>
       </connection>
       <aliases enabled="yes" />
-      <column datatype="string" name="[test_id]" role="dimension" type="nominal" />
-      <column datatype="string" name="[question]" role="dimension" type="nominal" />
-      <column datatype="string" name="[method]" role="dimension" type="nominal" />
+      <column caption="Test" datatype="string" name="[test_id]" role="dimension" type="nominal" />
+      <column caption="Question" datatype="string" name="[question]" role="dimension" type="nominal" />
+      <column caption="Method" datatype="string" name="[method]" role="dimension" type="nominal" />
       <column datatype="string" name="[group_a]" role="dimension" type="nominal" />
       <column datatype="string" name="[group_b]" role="dimension" type="nominal" />
       <column datatype="string" name="[metric]" role="dimension" type="nominal" />
-      <column datatype="real" name="[value_a]" role="measure" type="quantitative" />
-      <column datatype="real" name="[value_b]" role="measure" type="quantitative" />
+      <column caption="Group A" datatype="real" name="[value_a]" role="measure" type="quantitative" />
+      <column caption="Group B" datatype="real" name="[value_b]" role="measure" type="quantitative" />
       <column datatype="integer" name="[n_a]" role="measure" type="quantitative" />
       <column datatype="integer" name="[n_b]" role="measure" type="quantitative" />
-      <column datatype="real" name="[diff]" role="measure" type="quantitative" />
-      <column datatype="real" name="[ci_low]" role="measure" type="quantitative" />
-      <column datatype="real" name="[ci_high]" role="measure" type="quantitative" />
+      <column caption="Effect" datatype="real" name="[diff]" role="measure" type="quantitative" />
+      <column caption="95% CI low" datatype="real" name="[ci_low]" role="measure" type="quantitative" />
+      <column caption="95% CI high" datatype="real" name="[ci_high]" role="measure" type="quantitative" />
       <column datatype="real" name="[p_value]" role="measure" type="quantitative" />
-      <column datatype="real" name="[effect_size]" role="measure" type="quantitative" />
+      <column caption="Effect size" datatype="real" name="[effect_size]" role="measure" type="quantitative" />
       <column datatype="string" name="[effect_size_name]" role="dimension" type="nominal" />
       <column datatype="boolean" name="[significant_at_05]" role="dimension" type="nominal" />
+      <column caption="p-value" datatype="string" name="[Calculation_PTEXT]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [p_value] &lt; 0.001 THEN &quot;&lt; 0.001&quot; ELSE STR(ROUND([p_value], 3)) END" />
+      </column>
     </datasource>
   </datasources>
   <worksheets>
@@ -202,27 +241,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -297,10 +336,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_FGA]" derivation="User" name="[usr:Calculation_FGA:qk]" pivot="key" type="quantitative" />
@@ -309,7 +348,7 @@
             <column-instance column="[Calculation_PPS]" derivation="User" name="[usr:Calculation_PPS:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_TPR]" derivation="User" name="[usr:Calculation_TPR:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="2">
             <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
           </filter>
           <filter class="categorical" column="[federated.nbashots0001].[:Measure Names]">
@@ -321,13 +360,27 @@
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.nbashots0001].[usr:Calculation_TPR:qk]&quot;" />
             </groupfilter>
           </filter>
+          <manual-sort column="[federated.nbashots0001].[:Measure Names]" direction="ASC">
+            <dictionary>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_FGA:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_FGP:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_EFG:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_PPS:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_TPR:qk]"</bucket>
+            </dictionary>
+          </manual-sort>
           <slices>
             <column>[federated.nbashots0001].[none:season:nk]</column>
             <column>[federated.nbashots0001].[:Measure Names]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="cell">
+            <format attr="font-size" value="22" />
+            <format attr="text-align" value="center" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -335,14 +388,14 @@
             </view>
             <mark class="Text" />
             <encodings>
-              <text column="[Multiple Values]" />
+              <text column="[federated.nbashots0001].[Multiple Values]" />
             </encodings>
           </pane>
         </panes>
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{44BECEAC-4618-43AC-88E8-7E16AE89851A}" />
+      <simple-id uuid="{7E00228D-8610-4311-BD97-02EAECD502AE}" />
     </worksheet>
     <worksheet name="PPS by Zone">
       <table>
@@ -351,27 +404,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -446,10 +499,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[zone_group]" derivation="None" name="[none:zone_group:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_PPS]" derivation="User" name="[usr:Calculation_PPS:qk]" pivot="key" type="quantitative" />
@@ -457,9 +510,6 @@
             <column-instance column="[Calculation_FGP]" derivation="User" name="[usr:Calculation_FGP:qk]" pivot="key" type="quantitative" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
-          </filter>
           <manual-sort column="[federated.nbashots0001].[none:zone_group:nk]" direction="ASC">
             <dictionary>
               <bucket>"Rim (Restricted Area)"</bucket>
@@ -469,6 +519,9 @@
               <bucket>"Above the Break 3"</bucket>
             </dictionary>
           </manual-sort>
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="2">
+            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          </filter>
           <slices>
             <column>[federated.nbashots0001].[none:season:nk]</column>
           </slices>
@@ -497,7 +550,7 @@
         <rows>[federated.nbashots0001].[none:zone_group:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_PPS:qk]</cols>
       </table>
-      <simple-id uuid="{A6230F19-EE72-496C-B7C6-1A5FA0C87C51}" />
+      <simple-id uuid="{4C2AF0B0-D5F3-4E8F-AFB9-141B6430B9CC}" />
     </worksheet>
     <worksheet name="Shot Mix Trend">
       <table>
@@ -506,27 +559,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -601,10 +654,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_SHARE]" derivation="User" name="[usr:Calculation_SHARE:qk]" pivot="key" type="quantitative" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
@@ -638,7 +691,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</rows>
         <cols>[federated.nbashots0001].[none:season:nk]</cols>
       </table>
-      <simple-id uuid="{3D35BEA4-5EE6-45CE-862C-1D4D4103E3C0}" />
+      <simple-id uuid="{D614EDA8-3B7F-43C8-A252-CDDDD5E0EAB8}" />
     </worksheet>
     <worksheet name="Three-Point Rate by Month">
       <table>
@@ -647,27 +700,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -742,18 +795,29 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_TPR]" derivation="User" name="[usr:Calculation_TPR:qk]" pivot="key" type="quantitative" />
             <column-instance column="[game_date]" derivation="Month-Trunc" name="[tmn:game_date:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_FGA]" derivation="User" name="[usr:Calculation_FGA:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="2">
+            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          </filter>
+          <slices>
+            <column>[federated.nbashots0001].[none:season:nk]</column>
+          </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_TPR:qk]" field-type="quantitative" range-type="fixed" max="0.46" min="0.34" scope="rows" type="space" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -768,7 +832,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_TPR:qk]</rows>
         <cols>[federated.nbashots0001].[tmn:game_date:qk]</cols>
       </table>
-      <simple-id uuid="{F557991B-21F4-4243-9677-8DFFFC1334F3}" />
+      <simple-id uuid="{35A289A7-400E-48E0-92E7-31BD1D718B69}" />
     </worksheet>
     <worksheet name="League Shot Chart">
       <table>
@@ -777,27 +841,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -872,10 +936,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_HEXY]" derivation="None" name="[none:Calculation_HEXY:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_HEXX]" derivation="None" name="[none:Calculation_HEXX:qk]" pivot="key" type="quantitative" />
@@ -884,15 +948,48 @@
             <column-instance column="[Calculation_FGA]" derivation="User" name="[usr:Calculation_FGA:qk]" pivot="key" type="quantitative" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="3">
             <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="quantitative" column="[federated.nbashots0001].[usr:Calculation_FGA:qk]" included-values="in-range">
+            <min>50</min>
           </filter>
           <slices>
             <column>[federated.nbashots0001].[none:season:nk]</column>
+            <column>[federated.nbashots0001].[usr:Calculation_FGA:qk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[none:Calculation_HEXX:qk]" field-type="quantitative" range-type="fixed" max="250" min="-250" scope="cols" type="space" />
+            <format attr="display" class="0" field="[federated.nbashots0001].[none:Calculation_HEXX:qk]" scope="cols" value="false" />
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[none:Calculation_HEXY:qk]" field-type="quantitative" range-type="fixed" max="422.5" min="-47.5" scope="rows" type="space" />
+            <format attr="display" class="0" field="[federated.nbashots0001].[none:Calculation_HEXY:qk]" scope="rows" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="line-visibility" scope="cols" value="off" />
+            <format attr="line-visibility" scope="rows" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="line-visibility" scope="cols" value="off" />
+            <format attr="line-visibility" scope="rows" value="off" />
+          </style-rule>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+          <style-rule element="mark">
+            <encoding attr="color" center="1.0" field="[federated.nbashots0001].[usr:Calculation_PPS:qk]" max="1.4" min="0.6" type="custom-interpolated">
+              <color-palette custom="true" name="" type="ordered-diverging">
+                <color>#c0392b</color>
+                <color>#e6a49c</color>
+                <color>#e8e8e8</color>
+                <color>#8fb0cf</color>
+                <color>#1f4e79</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -904,12 +1001,17 @@
               <size column="[federated.nbashots0001].[usr:Calculation_FGA:qk]" />
               <tooltip column="[federated.nbashots0001].[usr:Calculation_FGP:qk]" />
             </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="size" value="2.5" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.nbashots0001].[none:Calculation_HEXY:qk]</rows>
         <cols>[federated.nbashots0001].[none:Calculation_HEXX:qk]</cols>
       </table>
-      <simple-id uuid="{1E5FA3DA-1B1F-46CE-BAD4-AA2A62761D8D}" />
+      <simple-id uuid="{3BDF5DC3-292D-4C44-8DE8-1292B2685640}" />
     </worksheet>
     <worksheet name="Player Shot Chart">
       <table>
@@ -918,27 +1020,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1013,10 +1115,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[loc_y]" derivation="Sum" name="[sum:loc_y:qk]" pivot="key" type="quantitative" />
             <column-instance column="[loc_x]" derivation="Sum" name="[sum:loc_x:qk]" pivot="key" type="quantitative" />
@@ -1024,29 +1126,40 @@
             <column-instance column="[action_type]" derivation="None" name="[none:action_type:nk]" pivot="key" type="nominal" />
             <column-instance column="[shot_distance_ft]" derivation="Sum" name="[sum:shot_distance_ft:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_RESULT]" derivation="None" name="[none:Calculation_RESULT:nk]" pivot="key" type="nominal" />
-            <column-instance column="[player_name]" derivation="None" name="[none:player_name:nk]" pivot="key" type="nominal" />
-            <column-instance column="[Calculation_CAREER]" derivation="None" name="[none:Calculation_CAREER:qk]" pivot="key" type="quantitative" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
+            <column-instance column="[player_name]" derivation="None" name="[none:player_name:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:player_name:nk]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:player_name:nk]" member="&quot;Stephen Curry&quot;" />
-            </groupfilter>
-          </filter>
-          <filter class="quantitative" column="[federated.nbashots0001].[none:Calculation_CAREER:qk]" included-values="in-range">
-            <min>2000</min>
-          </filter>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="3">
             <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
           </filter>
+          <filter class="categorical" column="[federated.nbashots0001].[none:player_name:nk]">
+            <groupfilter function="member" level="[none:player_name:nk]" member="&quot;Stephen Curry&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
           <slices>
-            <column>[federated.nbashots0001].[none:player_name:nk]</column>
-            <column>[federated.nbashots0001].[none:Calculation_CAREER:qk]</column>
             <column>[federated.nbashots0001].[none:season:nk]</column>
+            <column>[federated.nbashots0001].[none:player_name:nk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[sum:loc_x:qk]" field-type="quantitative" range-type="fixed" max="250" min="-250" scope="cols" type="space" />
+            <format attr="display" class="0" field="[federated.nbashots0001].[sum:loc_x:qk]" scope="cols" value="false" />
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[sum:loc_y:qk]" field-type="quantitative" range-type="fixed" max="422.5" min="-47.5" scope="rows" type="space" />
+            <format attr="display" class="0" field="[federated.nbashots0001].[sum:loc_y:qk]" scope="rows" value="false" />
+          </style-rule>
+          <style-rule element="gridline">
+            <format attr="line-visibility" scope="cols" value="off" />
+            <format attr="line-visibility" scope="rows" value="off" />
+          </style-rule>
+          <style-rule element="zeroline">
+            <format attr="line-visibility" scope="cols" value="off" />
+            <format attr="line-visibility" scope="rows" value="off" />
+          </style-rule>
+          <style-rule element="table">
+            <format attr="background-color" value="#00000000" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1056,15 +1169,20 @@
             <encodings>
               <color column="[federated.nbashots0001].[none:Calculation_RESULT:nk]" />
               <lod column="[federated.nbashots0001].[none:shot_id:nk]" />
-              <tooltip column="[federated.nbashots0001].[none:action_type:nk]" />
+              <lod column="[federated.nbashots0001].[none:action_type:nk]" />
               <tooltip column="[federated.nbashots0001].[sum:shot_distance_ft:qk]" />
             </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="size" value="0.5" />
+              </style-rule>
+            </style>
           </pane>
         </panes>
         <rows>[federated.nbashots0001].[sum:loc_y:qk]</rows>
         <cols>[federated.nbashots0001].[sum:loc_x:qk]</cols>
       </table>
-      <simple-id uuid="{AAE56A6A-10C2-4ECB-9794-460061E5A8D0}" />
+      <simple-id uuid="{ECCC3A95-5DE0-4C1B-9465-C874E6EC68F1}" />
     </worksheet>
     <worksheet name="Player Leaderboard">
       <table>
@@ -1073,27 +1191,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1168,10 +1286,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[player_name]" derivation="None" name="[none:player_name:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_QUAL]" derivation="None" name="[none:Calculation_QUAL:nk]" pivot="key" type="nominal" />
@@ -1182,15 +1300,12 @@
             <column-instance column="[Calculation_POE]" derivation="User" name="[usr:Calculation_POE:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_POE100]" derivation="User" name="[usr:Calculation_POE100:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
+          <computed-sort column="[federated.nbashots0001].[none:player_name:nk]" direction="DESC" using="[federated.nbashots0001].[usr:Calculation_POE:qk]" />
           <filter class="categorical" column="[federated.nbashots0001].[none:Calculation_QUAL:nk]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" />
-            </groupfilter>
+            <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" />
-            </groupfilter>
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="4">
+            <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
           <filter class="categorical" column="[federated.nbashots0001].[:Measure Names]">
             <groupfilter function="union" user:op="manual">
@@ -1201,7 +1316,15 @@
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.nbashots0001].[usr:Calculation_POE100:qk]&quot;" />
             </groupfilter>
           </filter>
-          <computed-sort column="[federated.nbashots0001].[none:player_name:nk]" direction="DESC" using="[federated.nbashots0001].[usr:Calculation_POE:qk]" />
+          <manual-sort column="[federated.nbashots0001].[:Measure Names]" direction="ASC">
+            <dictionary>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_FGA:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_EFG:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_PPS:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_POE:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_POE100:qk]"</bucket>
+            </dictionary>
+          </manual-sort>
           <slices>
             <column>[federated.nbashots0001].[none:Calculation_QUAL:nk]</column>
             <column>[federated.nbashots0001].[none:season:nk]</column>
@@ -1217,43 +1340,43 @@
             </view>
             <mark class="Text" />
             <encodings>
-              <text column="[Multiple Values]" />
+              <text column="[federated.nbashots0001].[Multiple Values]" />
             </encodings>
           </pane>
         </panes>
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{B5DF6E36-728F-44C0-A024-8A1F6E6D7D7A}" />
+      <simple-id uuid="{B79150B7-1560-471E-9DA8-AED2E52FF882}" />
     </worksheet>
-    <worksheet name="Top Shot-Makers">
+    <worksheet name="Shot-Making Ranking">
       <table>
         <view>
           <datasources>
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1328,10 +1451,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[player_name]" derivation="None" name="[none:player_name:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_POE]" derivation="User" name="[usr:Calculation_POE:qk]" pivot="key" type="quantitative" />
@@ -1340,22 +1463,32 @@
             <column-instance column="[Calculation_QUAL]" derivation="None" name="[none:Calculation_QUAL:nk]" pivot="key" type="nominal" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:Calculation_QUAL:nk]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" />
-            </groupfilter>
-          </filter>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
-          </filter>
           <computed-sort column="[federated.nbashots0001].[none:player_name:nk]" direction="DESC" using="[federated.nbashots0001].[usr:Calculation_POE:qk]" />
+          <filter class="categorical" column="[federated.nbashots0001].[none:Calculation_QUAL:nk]">
+            <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="4">
+            <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
           <slices>
             <column>[federated.nbashots0001].[none:Calculation_QUAL:nk]</column>
             <column>[federated.nbashots0001].[none:season:nk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="mark">
+            <encoding attr="color" center="0" field="[federated.nbashots0001].[usr:Calculation_POE:qk]" max="150" min="-150" type="custom-interpolated">
+              <color-palette custom="true" name="" type="ordered-diverging">
+                <color>#c0392b</color>
+                <color>#e6a49c</color>
+                <color>#e8e8e8</color>
+                <color>#8fb0cf</color>
+                <color>#1f4e79</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1378,7 +1511,7 @@
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_POE:qk]</cols>
       </table>
-      <simple-id uuid="{D675108B-5126-42C6-BE69-5B36C897135F}" />
+      <simple-id uuid="{AEB7B3B7-D25A-44DD-82DB-1A2A5BD55C02}" />
     </worksheet>
     <worksheet name="Volume vs Efficiency">
       <table>
@@ -1387,27 +1520,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1482,10 +1615,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_EFG]" derivation="User" name="[usr:Calculation_EFG:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_TPR]" derivation="User" name="[usr:Calculation_TPR:qk]" pivot="key" type="quantitative" />
@@ -1497,12 +1630,10 @@
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.nbashots0001].[none:Calculation_QUAL:nk]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" />
-            </groupfilter>
+            <groupfilter function="member" level="[none:Calculation_QUAL:nk]" member="true" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="4">
+            <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
           <slices>
             <column>[federated.nbashots0001].[none:Calculation_QUAL:nk]</column>
@@ -1510,7 +1641,11 @@
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_EFG:qk]" field-type="quantitative" range-type="fixed" max="0.75" min="0.4" scope="rows" type="space" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1528,7 +1663,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_EFG:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_TPR:qk]</cols>
       </table>
-      <simple-id uuid="{08FC5DA6-773E-49A5-941A-BD4F0D4A95E7}" />
+      <simple-id uuid="{12D28CC8-0DA2-4979-AA96-55E2B687A0A9}" />
     </worksheet>
     <worksheet name="Team Diet vs Efficiency">
       <table>
@@ -1537,27 +1672,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1632,26 +1767,31 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_PPS]" derivation="User" name="[usr:Calculation_PPS:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_RIM3]" derivation="User" name="[usr:Calculation_RIM3:qk]" pivot="key" type="quantitative" />
-            <column-instance column="[team_abbr]" derivation="None" name="[none:team_abbr:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_PPSVL]" derivation="User" name="[usr:Calculation_PPSVL:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[team_abbr]" derivation="None" name="[none:team_abbr:nk]" pivot="key" type="nominal" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="5">
+            <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
           <slices>
             <column>[federated.nbashots0001].[none:season:nk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_RIM3:qk]" field-type="quantitative" range-type="fixed" max="0.85" min="0.55" scope="cols" type="space" />
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_PPS:qk]" field-type="quantitative" range-type="fixed" max="1.2" min="0.98" scope="rows" type="space" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1660,7 +1800,6 @@
             <mark class="Circle" />
             <encodings>
               <text column="[federated.nbashots0001].[none:team_abbr:nk]" />
-              <lod column="[federated.nbashots0001].[none:team_abbr:nk]" />
               <tooltip column="[federated.nbashots0001].[usr:Calculation_PPSVL:qk]" />
             </encodings>
             <style>
@@ -1673,7 +1812,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_RIM3:qk]</cols>
       </table>
-      <simple-id uuid="{AFB0F421-FB15-4F68-A40F-F36525389221}" />
+      <simple-id uuid="{2E3541F2-BFB3-4505-8AC4-D49C61143993}" />
     </worksheet>
     <worksheet name="Team Shot Mix">
       <table>
@@ -1682,27 +1821,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1777,10 +1916,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[team_abbr]" derivation="None" name="[none:team_abbr:nk]" pivot="key" type="nominal" />
             <column-instance column="[Calculation_SHARE]" derivation="User" name="[usr:Calculation_SHARE:qk]" pivot="key" type="quantitative" />
@@ -1788,9 +1927,6 @@
             <column-instance column="[zone_group]" derivation="None" name="[none:zone_group:nk]" pivot="key" type="nominal" />
             <column-instance column="[season]" derivation="None" name="[none:season:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
-          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]">
-            <groupfilter function="level-members" level="[none:season:nk]" user:ui-enumeration="all" user:ui-marker="enumerate" />
-          </filter>
           <manual-sort column="[federated.nbashots0001].[none:zone_group:nk]" direction="ASC">
             <dictionary>
               <bucket>"Rim (Restricted Area)"</bucket>
@@ -1800,12 +1936,19 @@
               <bucket>"Above the Break 3"</bucket>
             </dictionary>
           </manual-sort>
+          <filter class="categorical" column="[federated.nbashots0001].[none:season:nk]" filter-group="5">
+            <groupfilter function="member" level="[none:season:nk]" member="&quot;2025-26&quot;" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
+          </filter>
           <slices>
             <column>[federated.nbashots0001].[none:season:nk]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_SHARE:qk]" field-type="quantitative" range-type="fixed" max="1" min="0" scope="cols" type="space" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1821,7 +1964,7 @@
         <rows>[federated.nbashots0001].[none:team_abbr:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</cols>
       </table>
-      <simple-id uuid="{F25514AD-AADA-481F-AE89-CACF58EDA1F4}" />
+      <simple-id uuid="{22963BC2-A7F5-4ED5-8B79-C1168D969415}" />
     </worksheet>
     <worksheet name="Late-Game KPI">
       <table>
@@ -1830,27 +1973,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -1925,10 +2068,10 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_LATE]" derivation="User" name="[usr:Calculation_LATE:qk]" pivot="key" type="quantitative" />
             <column-instance column="[Calculation_REST]" derivation="User" name="[usr:Calculation_REST:qk]" pivot="key" type="quantitative" />
@@ -1941,12 +2084,24 @@
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.nbashots0001].[usr:Calculation_CHG:qk]&quot;" />
             </groupfilter>
           </filter>
+          <manual-sort column="[federated.nbashots0001].[:Measure Names]" direction="ASC">
+            <dictionary>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_LATE:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_REST:qk]"</bucket>
+              <bucket>"[federated.nbashots0001].[usr:Calculation_CHG:qk]"</bucket>
+            </dictionary>
+          </manual-sort>
           <slices>
             <column>[federated.nbashots0001].[:Measure Names]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="cell">
+            <format attr="font-size" value="22" />
+            <format attr="text-align" value="center" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -1954,14 +2109,14 @@
             </view>
             <mark class="Text" />
             <encodings>
-              <text column="[Multiple Values]" />
+              <text column="[federated.nbashots0001].[Multiple Values]" />
             </encodings>
           </pane>
         </panes>
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{5703F8E3-D88B-4E0C-9E57-E14EE599C425}" />
+      <simple-id uuid="{5A533563-86BA-40C8-95BE-4392DFF1B5BD}" />
     </worksheet>
     <worksheet name="3P% by Minute">
       <table>
@@ -1970,27 +2125,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -2065,35 +2220,50 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
-            <column-instance column="[Calculation_FGP]" derivation="User" name="[usr:Calculation_FGP:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_TPP]" derivation="User" name="[usr:Calculation_TPP:qk]" pivot="key" type="quantitative" />
             <column-instance column="[minutes_left_in_period]" derivation="None" name="[none:minutes_left_in_period:ok]" pivot="key" type="ordinal" />
-            <column-instance column="[Calculation_FGA]" derivation="User" name="[usr:Calculation_FGA:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Calculation_TPA]" derivation="User" name="[usr:Calculation_TPA:qk]" pivot="key" type="quantitative" />
             <column-instance column="[period]" derivation="None" name="[none:period:ok]" pivot="key" type="ordinal" />
             <column-instance column="[is_three]" derivation="None" name="[none:is_three:ok]" pivot="key" type="ordinal" />
           </datasource-dependencies>
+          <manual-sort column="[federated.nbashots0001].[none:minutes_left_in_period:ok]" direction="ASC">
+            <dictionary>
+              <bucket>11</bucket>
+              <bucket>10</bucket>
+              <bucket>9</bucket>
+              <bucket>8</bucket>
+              <bucket>7</bucket>
+              <bucket>6</bucket>
+              <bucket>5</bucket>
+              <bucket>4</bucket>
+              <bucket>3</bucket>
+              <bucket>2</bucket>
+              <bucket>1</bucket>
+              <bucket>0</bucket>
+            </dictionary>
+          </manual-sort>
           <filter class="categorical" column="[federated.nbashots0001].[none:period:ok]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:period:ok]" member="4" />
-            </groupfilter>
+            <groupfilter function="member" level="[none:period:ok]" member="4" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
           <filter class="categorical" column="[federated.nbashots0001].[none:is_three:ok]">
-            <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:is_three:ok]" member="1" />
-            </groupfilter>
+            <groupfilter function="member" level="[none:is_three:ok]" member="1" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate" />
           </filter>
-          <natural-sort column="[federated.nbashots0001].[none:minutes_left_in_period:ok]" direction="DESC" />
           <slices>
             <column>[federated.nbashots0001].[none:period:ok]</column>
             <column>[federated.nbashots0001].[none:is_three:ok]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="axis">
+            <encoding attr="space" class="0" field="[federated.nbashots0001].[usr:Calculation_TPP:qk]" field-type="quantitative" range-type="fixed" max="0.39" min="0.26" scope="rows" type="space" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2101,8 +2271,8 @@
             </view>
             <mark class="Line" />
             <encodings>
-              <text column="[federated.nbashots0001].[usr:Calculation_FGP:qk]" />
-              <tooltip column="[federated.nbashots0001].[usr:Calculation_FGA:qk]" />
+              <text column="[federated.nbashots0001].[usr:Calculation_TPP:qk]" />
+              <tooltip column="[federated.nbashots0001].[usr:Calculation_TPA:qk]" />
             </encodings>
             <style>
               <style-rule element="mark">
@@ -2111,10 +2281,10 @@
             </style>
           </pane>
         </panes>
-        <rows>[federated.nbashots0001].[usr:Calculation_FGP:qk]</rows>
+        <rows>[federated.nbashots0001].[usr:Calculation_TPP:qk]</rows>
         <cols>[federated.nbashots0001].[none:minutes_left_in_period:ok]</cols>
       </table>
-      <simple-id uuid="{9C16C5FE-2D61-4173-B8CB-92CAB7F528C0}" />
+      <simple-id uuid="{57C02E62-FBE7-4547-A7E4-46DCE3AA8039}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range FG%">
       <table>
@@ -2123,27 +2293,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -2218,18 +2388,18 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_FGP]" derivation="User" name="[usr:Calculation_FGP:qk]" pivot="key" type="quantitative" />
             <column-instance column="[zone_group]" derivation="None" name="[none:zone_group:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.nbashots0001].[none:zone_group:nk]">
             <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Mid-Range&quot;" />
               <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Corner 3&quot;" />
+              <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Mid-Range&quot;" />
             </groupfilter>
           </filter>
           <slices>
@@ -2258,7 +2428,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_FGP:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{89796181-5B23-44BA-995B-BF21D0584376}" />
+      <simple-id uuid="{355F1A9D-0C54-4F1A-811E-A1495842C1A1}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range PPS">
       <table>
@@ -2267,27 +2437,27 @@
             <datasource caption="NBA Shots" name="federated.nbashots0001" />
           </datasources>
           <datasource-dependencies datasource="federated.nbashots0001">
-            <column datatype="string" name="[shot_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[season]" role="dimension" type="nominal" />
+            <column caption="Shot ID" datatype="string" name="[shot_id]" role="dimension" type="nominal" />
+            <column caption="Season" datatype="string" name="[season]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_id]" role="dimension" type="nominal" />
-            <column datatype="date" name="[game_date]" role="dimension" type="ordinal" />
+            <column caption="Game date" datatype="date" name="[game_date]" role="dimension" type="ordinal" />
             <column datatype="string" name="[player_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[player_name]" role="dimension" type="nominal" />
-            <column datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
+            <column caption="Player" datatype="string" name="[player_name]" role="dimension" type="nominal" />
+            <column caption="Team" datatype="string" name="[team_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[team_name]" role="dimension" type="nominal" />
             <column datatype="string" name="[opponent_abbr]" role="dimension" type="nominal" />
             <column datatype="string" name="[venue]" role="dimension" type="nominal" />
             <column datatype="string" name="[game_phase]" role="dimension" type="nominal" />
             <column datatype="integer" name="[period]" role="dimension" type="ordinal" />
             <column datatype="integer" name="[seconds_left_in_period]" role="measure" type="quantitative" />
-            <column datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
-            <column datatype="string" name="[zone_group]" role="dimension" type="nominal" />
+            <column caption="Minutes left in the 4th quarter" datatype="integer" name="[minutes_left_in_period]" role="dimension" type="ordinal" />
+            <column caption="Shot zone" datatype="string" name="[zone_group]" role="dimension" type="nominal" />
             <column datatype="integer" name="[zone_sort]" role="dimension" type="ordinal" />
             <column datatype="string" name="[zone_area]" role="dimension" type="nominal" />
             <column datatype="string" name="[distance_bucket]" role="dimension" type="nominal" />
-            <column datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
+            <column caption="Distance (ft)" datatype="integer" name="[shot_distance_ft]" role="measure" type="quantitative" />
             <column datatype="string" name="[shot_family]" role="dimension" type="nominal" />
-            <column datatype="string" name="[action_type]" role="dimension" type="nominal" />
+            <column caption="Shot type" datatype="string" name="[action_type]" role="dimension" type="nominal" />
             <column datatype="integer" name="[loc_x]" role="measure" type="quantitative" />
             <column datatype="integer" name="[loc_y]" role="measure" type="quantitative" />
             <column datatype="integer" name="[shot_value]" role="dimension" type="ordinal" />
@@ -2362,18 +2532,18 @@
               <calculation class="tableau" formula="IF [shot_made] = 1 THEN &quot;Made&quot; ELSE &quot;Missed&quot; END" />
             </column>
             <column caption="Hex X" datatype="real" name="[Calculation_HEXX]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINX([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINX([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column caption="Hex Y" datatype="real" name="[Calculation_HEXY]" role="dimension" type="quantitative">
-              <calculation class="tableau" formula="HEXBINY([loc_x] / 15, [loc_y] / 15) * 15" />
+              <calculation class="tableau" formula="HEXBINY([loc_x] / 8, [loc_y] / 8) * 8" />
             </column>
             <column-instance column="[Calculation_PPS]" derivation="User" name="[usr:Calculation_PPS:qk]" pivot="key" type="quantitative" />
             <column-instance column="[zone_group]" derivation="None" name="[none:zone_group:nk]" pivot="key" type="nominal" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.nbashots0001].[none:zone_group:nk]">
             <groupfilter function="union" user:ui-domain="database" user:ui-enumeration="inclusive" user:ui-marker="enumerate">
-              <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Mid-Range&quot;" />
               <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Corner 3&quot;" />
+              <groupfilter function="member" level="[none:zone_group:nk]" member="&quot;Mid-Range&quot;" />
             </groupfilter>
           </filter>
           <slices>
@@ -2402,7 +2572,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{91B5A8F3-D253-465A-AAE3-EB74C7C3E39B}" />
+      <simple-id uuid="{AF17C257-76A6-4679-9098-408BB0F72406}" />
     </worksheet>
     <worksheet name="Test Results">
       <table>
@@ -2411,32 +2581,35 @@
             <datasource caption="Stat Tests" name="federated.stattests001" />
           </datasources>
           <datasource-dependencies datasource="federated.stattests001">
-            <column datatype="string" name="[test_id]" role="dimension" type="nominal" />
-            <column datatype="string" name="[question]" role="dimension" type="nominal" />
-            <column datatype="string" name="[method]" role="dimension" type="nominal" />
+            <column caption="Test" datatype="string" name="[test_id]" role="dimension" type="nominal" />
+            <column caption="Question" datatype="string" name="[question]" role="dimension" type="nominal" />
+            <column caption="Method" datatype="string" name="[method]" role="dimension" type="nominal" />
             <column datatype="string" name="[group_a]" role="dimension" type="nominal" />
             <column datatype="string" name="[group_b]" role="dimension" type="nominal" />
             <column datatype="string" name="[metric]" role="dimension" type="nominal" />
-            <column datatype="real" name="[value_a]" role="measure" type="quantitative" />
-            <column datatype="real" name="[value_b]" role="measure" type="quantitative" />
+            <column caption="Group A" datatype="real" name="[value_a]" role="measure" type="quantitative" />
+            <column caption="Group B" datatype="real" name="[value_b]" role="measure" type="quantitative" />
             <column datatype="integer" name="[n_a]" role="measure" type="quantitative" />
             <column datatype="integer" name="[n_b]" role="measure" type="quantitative" />
-            <column datatype="real" name="[diff]" role="measure" type="quantitative" />
-            <column datatype="real" name="[ci_low]" role="measure" type="quantitative" />
-            <column datatype="real" name="[ci_high]" role="measure" type="quantitative" />
+            <column caption="Effect" datatype="real" name="[diff]" role="measure" type="quantitative" />
+            <column caption="95% CI low" datatype="real" name="[ci_low]" role="measure" type="quantitative" />
+            <column caption="95% CI high" datatype="real" name="[ci_high]" role="measure" type="quantitative" />
             <column datatype="real" name="[p_value]" role="measure" type="quantitative" />
-            <column datatype="real" name="[effect_size]" role="measure" type="quantitative" />
+            <column caption="Effect size" datatype="real" name="[effect_size]" role="measure" type="quantitative" />
             <column datatype="string" name="[effect_size_name]" role="dimension" type="nominal" />
             <column datatype="boolean" name="[significant_at_05]" role="dimension" type="nominal" />
+            <column caption="p-value" datatype="string" name="[Calculation_PTEXT]" role="dimension" type="nominal">
+              <calculation class="tableau" formula="IF [p_value] &lt; 0.001 THEN &quot;&lt; 0.001&quot; ELSE STR(ROUND([p_value], 3)) END" />
+            </column>
             <column-instance column="[test_id]" derivation="None" name="[none:test_id:nk]" pivot="key" type="nominal" />
             <column-instance column="[question]" derivation="None" name="[none:question:nk]" pivot="key" type="nominal" />
             <column-instance column="[method]" derivation="None" name="[none:method:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Calculation_PTEXT]" derivation="None" name="[none:Calculation_PTEXT:nk]" pivot="key" type="nominal" />
             <column-instance column="[value_a]" derivation="Sum" name="[sum:value_a:qk]" pivot="key" type="quantitative" />
             <column-instance column="[value_b]" derivation="Sum" name="[sum:value_b:qk]" pivot="key" type="quantitative" />
             <column-instance column="[diff]" derivation="Sum" name="[sum:diff:qk]" pivot="key" type="quantitative" />
             <column-instance column="[ci_low]" derivation="Sum" name="[sum:ci_low:qk]" pivot="key" type="quantitative" />
             <column-instance column="[ci_high]" derivation="Sum" name="[sum:ci_high:qk]" pivot="key" type="quantitative" />
-            <column-instance column="[p_value]" derivation="Sum" name="[sum:p_value:qk]" pivot="key" type="quantitative" />
             <column-instance column="[effect_size]" derivation="Sum" name="[sum:effect_size:qk]" pivot="key" type="quantitative" />
           </datasource-dependencies>
           <filter class="categorical" column="[federated.stattests001].[:Measure Names]">
@@ -2446,16 +2619,32 @@
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.stattests001].[sum:diff:qk]&quot;" />
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.stattests001].[sum:ci_low:qk]&quot;" />
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.stattests001].[sum:ci_high:qk]&quot;" />
-              <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.stattests001].[sum:p_value:qk]&quot;" />
               <groupfilter function="member" level="[:Measure Names]" member="&quot;[federated.stattests001].[sum:effect_size:qk]&quot;" />
             </groupfilter>
           </filter>
+          <manual-sort column="[federated.stattests001].[:Measure Names]" direction="ASC">
+            <dictionary>
+              <bucket>"[federated.stattests001].[sum:value_a:qk]"</bucket>
+              <bucket>"[federated.stattests001].[sum:value_b:qk]"</bucket>
+              <bucket>"[federated.stattests001].[sum:diff:qk]"</bucket>
+              <bucket>"[federated.stattests001].[sum:ci_low:qk]"</bucket>
+              <bucket>"[federated.stattests001].[sum:ci_high:qk]"</bucket>
+              <bucket>"[federated.stattests001].[sum:effect_size:qk]"</bucket>
+            </dictionary>
+          </manual-sort>
           <slices>
             <column>[federated.stattests001].[:Measure Names]</column>
           </slices>
           <aggregation value="true" />
         </view>
-        <style />
+        <style>
+          <style-rule element="header">
+            <format attr="width" field="[federated.stattests001].[none:test_id:nk]" value="45" />
+            <format attr="width" field="[federated.stattests001].[none:question:nk]" value="400" />
+            <format attr="width" field="[federated.stattests001].[none:method:nk]" value="270" />
+            <format attr="width" field="[federated.stattests001].[none:Calculation_PTEXT:nk]" value="60" />
+          </style-rule>
+        </style>
         <panes>
           <pane selection-relaxation-option="selection-relaxation-allow">
             <view>
@@ -2463,14 +2652,14 @@
             </view>
             <mark class="Text" />
             <encodings>
-              <text column="[Multiple Values]" />
+              <text column="[federated.stattests001].[Multiple Values]" />
             </encodings>
           </pane>
         </panes>
-        <rows>([federated.stattests001].[none:test_id:nk] / [federated.stattests001].[none:question:nk] / [federated.stattests001].[none:method:nk])</rows>
+        <rows>([federated.stattests001].[none:test_id:nk] / [federated.stattests001].[none:question:nk] / [federated.stattests001].[none:method:nk] / [federated.stattests001].[none:Calculation_PTEXT:nk])</rows>
         <cols>[federated.stattests001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{9E4E3064-75D6-4014-ABB3-D18E557593B6}" />
+      <simple-id uuid="{F40F90AB-90C3-46A4-86FD-E3561D3EFFBF}" />
     </worksheet>
   </worksheets>
   <dashboards>
@@ -2496,6 +2685,7 @@
           <zone h="36500" id="8" name="Three-Point Rate by Month" w="99000" x="500" y="63000" />
         </zone>
       </zones>
+      <simple-id uuid="{062DE1FA-F3B8-41A6-ADF0-F4AA0F26BFE0}" />
     </dashboard>
     <dashboard name="Shot Charts">
       <style />
@@ -2509,15 +2699,30 @@
           </zone>
           <zone h="5000" id="3" type-v2="text" w="98000" x="1000" y="6000">
             <formatted-text>
-              <run fontcolor="#555555" fontsize="11">Bigger = more attempts, color = points per shot. Pick a player on the right (made = one color, missed = the other).</run>
+              <run fontcolor="#555555" fontsize="11">Left: every shot in the league; bigger dots = more attempts, navy = more points per shot, red = fewer. Right: one player's shots.</run>
             </formatted-text>
           </zone>
-          <zone h="4500" id="4" mode="dropdown" name="League Shot Chart" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
-          <zone h="4500" id="5" mode="dropdown" name="Player Shot Chart" param="[federated.nbashots0001].[none:player_name:nk]" type-v2="filter" w="18000" x="62000" y="1000" />
-          <zone h="87500" id="6" name="League Shot Chart" w="49000" x="500" y="12000" />
-          <zone h="87500" id="7" name="Player Shot Chart" w="49000" x="50500" y="12000" />
+          <zone h="6250" id="4" w="28333" x="1250" y="14000" type-v2="text">
+            <formatted-text>
+              <run bold="true" fontsize="13">League, by court location</run>
+            </formatted-text>
+          </zone>
+          <zone h="7000" id="5" w="18333" x="30417" y="13500" mode="dropdown" name="League Shot Chart" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" />
+          <zone h="67000" id="6" w="47500" x="1250" y="21250" param="/Users/kushpatel/Downloads/nba-shot-analysis/tableau/court_halfcourt.png" is-scaled="1" type-v2="bitmap" />
+          <zone h="67000" id="7" w="47500" x="1250" y="21250" name="League Shot Chart" show-title="false" />
+          <zone h="7500" id="8" w="25000" x="1250" y="89250" name="League Shot Chart" param="[federated.nbashots0001].[usr:Calculation_PPS:qk]" pane-specification-id="0" type-v2="color" />
+          <zone h="6250" id="9" w="28333" x="51250" y="14000" type-v2="text">
+            <formatted-text>
+              <run bold="true" fontsize="13">One player, shot by shot</run>
+            </formatted-text>
+          </zone>
+          <zone h="7000" id="10" w="18333" x="80417" y="13500" mode="dropdown" name="Player Shot Chart" param="[federated.nbashots0001].[none:player_name:nk]" type-v2="filter" />
+          <zone h="67000" id="11" w="47500" x="51250" y="21250" param="/Users/kushpatel/Downloads/nba-shot-analysis/tableau/court_halfcourt.png" is-scaled="1" type-v2="bitmap" />
+          <zone h="67000" id="12" w="47500" x="51250" y="21250" name="Player Shot Chart" show-title="false" />
+          <zone h="7500" id="13" w="25000" x="51250" y="89250" name="Player Shot Chart" param="[federated.nbashots0001].[none:Calculation_RESULT:nk]" pane-specification-id="0" type-v2="color" />
         </zone>
       </zones>
+      <simple-id uuid="{1F308A2B-5A97-4378-A70C-1B3E76B2CB9C}" />
     </dashboard>
     <dashboard name="Player Efficiency">
       <style />
@@ -2534,12 +2739,13 @@
               <run fontcolor="#555555" fontsize="11">Points over expected = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.</run>
             </formatted-text>
           </zone>
-          <zone h="4500" id="4" mode="dropdown" name="Top Shot-Makers" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
-          <zone h="87500" id="5" name="Top Shot-Makers" w="49000" x="500" y="12000" />
+          <zone h="4500" id="4" mode="dropdown" name="Shot-Making Ranking" param="[federated.nbashots0001].[none:season:nk]" type-v2="filter" w="18000" x="81000" y="1000" />
+          <zone h="87500" id="5" name="Shot-Making Ranking" w="49000" x="500" y="12000" />
           <zone h="43500" id="6" name="Player Leaderboard" w="49000" x="50500" y="12000" />
           <zone h="43500" id="7" name="Volume vs Efficiency" w="49000" x="50500" y="56000" />
         </zone>
       </zones>
+      <simple-id uuid="{5E376FD0-8861-4CC7-A5D7-90C948A64F57}" />
     </dashboard>
     <dashboard name="Team Shot Diet">
       <style />
@@ -2561,6 +2767,7 @@
           <zone h="87500" id="6" name="Team Shot Mix" w="44000" x="55500" y="12000" />
         </zone>
       </zones>
+      <simple-id uuid="{5675755B-9BA7-4774-AC9D-32ACDEC54050}" />
     </dashboard>
     <dashboard name="Hypothesis Tests">
       <style />
@@ -2584,6 +2791,7 @@
           <zone h="34500" id="8" name="Test Results" w="99000" x="500" y="65000" />
         </zone>
       </zones>
+      <simple-id uuid="{DC75A11F-271E-4E59-AF09-293616E38424}" />
     </dashboard>
   </dashboards>
   <windows source-height="30">
@@ -2608,7 +2816,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{E40BF62D-A7F7-4711-8A81-2AD54BBE5AEA}" />
+      <simple-id uuid="{670876B4-623E-4CC8-A474-6AA7FD855F80}" />
     </window>
     <window class="worksheet" name="PPS by Zone">
       <cards>
@@ -2631,7 +2839,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{64142697-8BEB-49B2-89FC-705522478C3D}" />
+      <simple-id uuid="{5600E90B-E539-43AA-8796-D400A3CDE164}" />
     </window>
     <window class="worksheet" name="Shot Mix Trend">
       <cards>
@@ -2654,7 +2862,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{F3A13527-DDFA-4D36-BEF6-DC7FDFB106C6}" />
+      <simple-id uuid="{4772CA9C-EDC3-403C-8AED-1A1ED6FAE068}" />
     </window>
     <window class="worksheet" name="Three-Point Rate by Month">
       <cards>
@@ -2677,7 +2885,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{EA0F5033-1F2A-4BBA-9455-7FDF2A25DACE}" />
+      <simple-id uuid="{96DF1C06-8CC1-4C6C-9AA5-9276707B2C24}" />
     </window>
     <window class="worksheet" name="League Shot Chart">
       <cards>
@@ -2700,7 +2908,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{7A23237D-1AD5-4F9C-AECF-8449D46F400D}" />
+      <simple-id uuid="{8A95C092-0E74-4E2D-AC2D-CCD9125142A5}" />
     </window>
     <window class="worksheet" name="Player Shot Chart">
       <cards>
@@ -2723,7 +2931,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{FEC60EC5-F3D0-4B18-AC8F-F330F420800F}" />
+      <simple-id uuid="{9FEA0B39-459B-4F36-9999-FE4D8FD7FBF4}" />
     </window>
     <window class="worksheet" name="Player Leaderboard">
       <cards>
@@ -2746,9 +2954,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{EDDA4C05-87A7-4CB5-A8DF-3864AF098BB2}" />
+      <simple-id uuid="{3DF6A661-BAAD-4A76-A5D4-F6B700E9FFF3}" />
     </window>
-    <window class="worksheet" name="Top Shot-Makers">
+    <window class="worksheet" name="Shot-Making Ranking">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -2769,7 +2977,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{75E49663-BBDB-4EEF-A64B-56FC7A6FA710}" />
+      <simple-id uuid="{F0407FC6-5B5D-406C-A4D4-FE38763BAEE5}" />
     </window>
     <window class="worksheet" name="Volume vs Efficiency">
       <cards>
@@ -2792,7 +3000,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{6D0BC6FD-439D-4C58-8775-B6F5C8A72843}" />
+      <simple-id uuid="{1D5C9A29-2CFB-4C7C-B304-4A8EF0F28ACF}" />
     </window>
     <window class="worksheet" name="Team Diet vs Efficiency">
       <cards>
@@ -2815,7 +3023,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{3D1E4A93-FCC8-488F-9665-7CB29A002257}" />
+      <simple-id uuid="{08AB0559-7ABC-417F-8842-314BC659E040}" />
     </window>
     <window class="worksheet" name="Team Shot Mix">
       <cards>
@@ -2838,7 +3046,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{0240148D-B4AA-4007-B7E6-A3BFDD8B7777}" />
+      <simple-id uuid="{85BCB0C8-1845-4241-930D-637747E4A41C}" />
     </window>
     <window class="worksheet" name="Late-Game KPI">
       <cards>
@@ -2861,7 +3069,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{4BC2EE54-41FB-44D0-86E9-CC6F249EC09A}" />
+      <simple-id uuid="{78824551-D0FB-438B-8A7F-64E4831413E1}" />
     </window>
     <window class="worksheet" name="3P% by Minute">
       <cards>
@@ -2884,7 +3092,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{613AC2B5-4BAA-46E3-BDA1-7B96C932FAF8}" />
+      <simple-id uuid="{32F93BA5-CE1A-4E6D-8DC2-A87404C0AA06}" />
     </window>
     <window class="worksheet" name="Corner 3 vs Mid-Range FG%">
       <cards>
@@ -2907,7 +3115,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{88793BA3-BCE6-42A5-86CA-BDADF5318DB4}" />
+      <simple-id uuid="{EF3458ED-98F3-44B8-B081-10DDBB0A93DB}" />
     </window>
     <window class="worksheet" name="Corner 3 vs Mid-Range PPS">
       <cards>
@@ -2930,7 +3138,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{7D363F23-48BD-4297-BCB1-6B25BCD25A20}" />
+      <simple-id uuid="{7D8C07F7-15D7-4E67-BCEB-1A2689BF6E6E}" />
     </window>
     <window class="worksheet" name="Test Results">
       <cards>
@@ -2953,53 +3161,81 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{0127F480-DAA6-4DA4-9E2A-740114A96C0A}" />
+      <simple-id uuid="{7830D42B-5DFE-460B-A7EE-C71444D48FC4}" />
     </window>
     <window class="dashboard" maximized="true" name="League Overview">
       <viewpoints>
-        <viewpoint name="KPI Tiles" />
-        <viewpoint name="PPS by Zone" />
-        <viewpoint name="Shot Mix Trend" />
-        <viewpoint name="Three-Point Rate by Month" />
+        <viewpoint name="KPI Tiles">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="PPS by Zone">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Shot Mix Trend">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Three-Point Rate by Month">
+          <zoom type="entire-view" />
+        </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{0616E71B-CD60-44C3-B54A-5CEB2516F2F3}" />
+      <simple-id uuid="{901CF127-089C-4A1C-9C6C-5F075303E7BC}" />
     </window>
     <window class="dashboard" maximized="true" name="Shot Charts">
       <viewpoints>
-        <viewpoint name="League Shot Chart" />
-        <viewpoint name="Player Shot Chart" />
+        <viewpoint name="League Shot Chart">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Player Shot Chart">
+          <zoom type="entire-view" />
+        </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{262674C3-D7F9-4BAE-BC3F-6D7FC34C6A96}" />
+      <simple-id uuid="{3F978141-A9BF-4127-B9E5-8D74C0B03309}" />
     </window>
     <window class="dashboard" maximized="true" name="Player Efficiency">
       <viewpoints>
-        <viewpoint name="Top Shot-Makers" />
+        <viewpoint name="Shot-Making Ranking" />
         <viewpoint name="Player Leaderboard" />
-        <viewpoint name="Volume vs Efficiency" />
+        <viewpoint name="Volume vs Efficiency">
+          <zoom type="entire-view" />
+        </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{61C09BAD-233D-4611-BD2F-A7BC98F11D13}" />
+      <simple-id uuid="{4FA4EB14-6495-4CDA-AD48-A828B4045740}" />
     </window>
     <window class="dashboard" maximized="true" name="Team Shot Diet">
       <viewpoints>
-        <viewpoint name="Team Diet vs Efficiency" />
-        <viewpoint name="Team Shot Mix" />
+        <viewpoint name="Team Diet vs Efficiency">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Team Shot Mix">
+          <zoom type="entire-view" />
+        </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{7983CCE6-0982-475F-B103-36081FAAFDA3}" />
+      <simple-id uuid="{53004B99-4ABC-4495-BD1D-F85949FECBDA}" />
     </window>
     <window class="dashboard" maximized="true" name="Hypothesis Tests">
       <viewpoints>
-        <viewpoint name="Late-Game KPI" />
-        <viewpoint name="3P% by Minute" />
-        <viewpoint name="Corner 3 vs Mid-Range FG%" />
-        <viewpoint name="Corner 3 vs Mid-Range PPS" />
-        <viewpoint name="Test Results" />
+        <viewpoint name="Late-Game KPI">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="3P% by Minute">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Corner 3 vs Mid-Range FG%">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Corner 3 vs Mid-Range PPS">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Test Results">
+          <zoom type="entire-view" />
+        </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{8EDABC27-E480-44E9-931A-4D6082084D37}" />
+      <simple-id uuid="{8F913FED-37FA-4D61-8B9E-D7F53FAB7A29}" />
     </window>
   </windows>
 </workbook>
