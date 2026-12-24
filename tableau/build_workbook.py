@@ -607,7 +607,7 @@ def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
 def build_windows(parent):
     wins = sub(parent, "windows", **{"source-height": "30"})
     for ws in WORKSHEETS:
-        w = sub(wins, "window", **{"class": "worksheet"}, name=ws["name"])
+        w = sub(wins, "window", **{"class": "worksheet"}, hidden="true", name=ws["name"])   # only dashboards show as tabs
         cards = sub(w, "cards")
         e = sub(cards, "edge", name="left")
         st = sub(e, "strip", size="160")

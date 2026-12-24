@@ -1131,7 +1131,7 @@
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{0E2EA117-F236-4E90-B75F-325ADC5794F9}" />
+      <simple-id uuid="{B9BB77A6-38B5-443C-8DE9-0C62A4B88243}" />
     </worksheet>
     <worksheet name="PPS by Zone">
       <layout-options>
@@ -1326,7 +1326,7 @@
         <rows>[federated.nbashots0001].[none:zone_group:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_PPS:qk]</cols>
       </table>
-      <simple-id uuid="{EA7B40D6-99AD-4AE6-875D-1F57F8CF5810}" />
+      <simple-id uuid="{1BB69404-3E26-4F5A-9E28-0877E5680C88}" />
     </worksheet>
     <worksheet name="Shot Mix Trend">
       <layout-options>
@@ -1507,7 +1507,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</rows>
         <cols>[federated.nbashots0001].[none:season:nk]</cols>
       </table>
-      <simple-id uuid="{8370F169-C34B-4A37-8FCE-B8BD3FBBF3F4}" />
+      <simple-id uuid="{A662E0EE-24AE-4711-84B4-348494465D07}" />
     </worksheet>
     <worksheet name="Three-Point Rate by Month">
       <layout-options>
@@ -1690,7 +1690,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_TPR:qk]</rows>
         <cols>[federated.nbashots0001].[tmn:game_date:qk]</cols>
       </table>
-      <simple-id uuid="{743C95DF-3744-46FF-AE65-EB87C0307C5E}" />
+      <simple-id uuid="{E97210DA-94AB-4DD9-9B26-9D13A428744A}" />
     </worksheet>
     <worksheet name="League Shot Chart">
       <layout-options>
@@ -1897,7 +1897,7 @@
         <rows>[federated.nbashots0001].[none:Calculation_HEXY:qk]</rows>
         <cols>[federated.nbashots0001].[none:Calculation_HEXX:qk]</cols>
       </table>
-      <simple-id uuid="{638197F1-952B-4FF9-9109-3A37D237A9B7}" />
+      <simple-id uuid="{5669D946-1CC9-45F8-97CE-1D709D97A73E}" />
     </worksheet>
     <worksheet name="Player Shot Chart">
       <layout-options>
@@ -2096,7 +2096,7 @@
         <rows>[federated.nbashots0001].[sum:loc_y:qk]</rows>
         <cols>[federated.nbashots0001].[sum:loc_x:qk]</cols>
       </table>
-      <simple-id uuid="{0D60FED1-DA72-45F7-A0F2-262FCA1CD4B1}" />
+      <simple-id uuid="{6D76EA21-DA9E-4CB2-819C-A26D000CBD57}" />
     </worksheet>
     <worksheet name="Player Leaderboard">
       <layout-options>
@@ -2308,7 +2308,7 @@
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{AEFBA60F-8AEB-43AC-87E7-D6812C70C3D0}" />
+      <simple-id uuid="{7458419E-C0CB-4A43-AE9D-5F94079E93F8}" />
     </worksheet>
     <worksheet name="Shot-Making Ranking">
       <layout-options>
@@ -2511,7 +2511,7 @@
         <rows>[federated.nbashots0001].[none:player_name:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_POE:qk]</cols>
       </table>
-      <simple-id uuid="{1D365B27-D74D-450F-AA40-5C66D66D7773}" />
+      <simple-id uuid="{E6C42D5B-5965-460B-B3BA-513D98A83A87}" />
     </worksheet>
     <worksheet name="Volume vs Efficiency">
       <layout-options>
@@ -2705,7 +2705,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_EFG:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_TPR:qk]</cols>
       </table>
-      <simple-id uuid="{94BDF039-2D83-41F4-B2E1-307993CCE429}" />
+      <simple-id uuid="{5C72096F-CBDF-4B23-BF2B-6E79696782AA}" />
     </worksheet>
     <worksheet name="Team Diet vs Efficiency">
       <layout-options>
@@ -2896,7 +2896,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_RIM3:qk]</cols>
       </table>
-      <simple-id uuid="{C33B800B-6B72-4076-9CC4-EB28C7BAB55B}" />
+      <simple-id uuid="{DA5238BD-CDD8-4C59-9F80-9C975CB89A09}" />
     </worksheet>
     <worksheet name="Team Shot Mix">
       <layout-options>
@@ -3087,7 +3087,7 @@
         <rows>[federated.nbashots0001].[none:team_abbr:nk]</rows>
         <cols>[federated.nbashots0001].[usr:Calculation_SHARE:qk]</cols>
       </table>
-      <simple-id uuid="{07801E52-362B-4C71-AD52-FA7DFADBB248}" />
+      <simple-id uuid="{687C10F7-7B23-4405-9ED0-1DB5C68533D6}" />
     </worksheet>
     <worksheet name="Late-Game KPI">
       <layout-options>
@@ -3281,7 +3281,7 @@
         <rows />
         <cols>[federated.nbashots0001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{292D380A-FA4C-47DB-B25A-2C57D68CC3F4}" />
+      <simple-id uuid="{84142747-38A5-4FC2-8A9C-0C960B07F912}" />
     </worksheet>
     <worksheet name="3P% by Minute">
       <layout-options>
@@ -3491,7 +3491,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_TPP:qk]</rows>
         <cols>[federated.nbashots0001].[none:minutes_left_in_period:ok]</cols>
       </table>
-      <simple-id uuid="{DCA3650A-BDE5-4499-91E4-BC88FDAC58AF}" />
+      <simple-id uuid="{E63C3CE7-961A-4488-8178-51BEE50665A9}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range FG%">
       <layout-options>
@@ -3675,7 +3675,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_FGP:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{A08A2606-0513-40B4-BA50-6ECC2D281B3B}" />
+      <simple-id uuid="{9310F801-E38D-4567-9C71-0B1CAB1119E4}" />
     </worksheet>
     <worksheet name="Corner 3 vs Mid-Range PPS">
       <layout-options>
@@ -3859,7 +3859,7 @@
         <rows>[federated.nbashots0001].[usr:Calculation_PPS:qk]</rows>
         <cols>[federated.nbashots0001].[none:zone_group:nk]</cols>
       </table>
-      <simple-id uuid="{E249BA43-873A-4F12-8667-97801202F9FD}" />
+      <simple-id uuid="{E134B3C9-E5C9-496B-8879-68656C9B57F1}" />
     </worksheet>
     <worksheet name="Test Results">
       <layout-options>
@@ -3980,7 +3980,7 @@
         <rows>([federated.stattests001].[none:test_id:nk] / [federated.stattests001].[none:question:nk] / [federated.stattests001].[none:method:nk] / [federated.stattests001].[none:Calculation_PTEXT:nk])</rows>
         <cols>[federated.stattests001].[:Measure Names]</cols>
       </table>
-      <simple-id uuid="{17935F5A-053B-4148-99CD-178D57479CA8}" />
+      <simple-id uuid="{21F0D7BA-166F-4DDC-8E4A-1EE4C5230C6F}" />
     </worksheet>
   </worksheets>
   <dashboards>
@@ -4052,7 +4052,7 @@
           </zone-style>
         </zone>
       </zones>
-      <simple-id uuid="{F52D4B76-A5CD-4CF3-A848-776F5E35681E}" />
+      <simple-id uuid="{847D9499-0C6B-499B-82AB-B4D43BDDED37}" />
     </dashboard>
     <dashboard name="Shot Charts">
       <style />
@@ -4118,7 +4118,7 @@
           </zone-style>
         </zone>
       </zones>
-      <simple-id uuid="{8DE10038-9ACA-4F36-9EA5-51742EA3A589}" />
+      <simple-id uuid="{DFFBCCDD-D536-4E70-96D8-C8211FFA052F}" />
     </dashboard>
     <dashboard name="Player Efficiency">
       <style />
@@ -4171,7 +4171,7 @@
           </zone-style>
         </zone>
       </zones>
-      <simple-id uuid="{390D9E93-4243-4A20-ADF4-654B5D062CB5}" />
+      <simple-id uuid="{89F864CD-2CD8-479A-8601-7406E3551CFE}" />
     </dashboard>
     <dashboard name="Team Shot Diet">
       <style />
@@ -4225,7 +4225,7 @@
           </zone-style>
         </zone>
       </zones>
-      <simple-id uuid="{17AA3AD7-1254-4BDC-B6EB-A092319F1A45}" />
+      <simple-id uuid="{176543C9-0500-4095-A548-2DA736815732}" />
     </dashboard>
     <dashboard name="Hypothesis Tests">
       <style />
@@ -4287,11 +4287,11 @@
           </zone-style>
         </zone>
       </zones>
-      <simple-id uuid="{EB6212BD-F398-446B-BAB0-0CA9E404279F}" />
+      <simple-id uuid="{1D7083EB-AAC9-40D6-9FFC-AF87DA1CC03B}" />
     </dashboard>
   </dashboards>
   <windows source-height="30">
-    <window class="worksheet" name="KPI Tiles">
+    <window class="worksheet" hidden="true" name="KPI Tiles">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4312,9 +4312,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{42C2F7D9-245A-4E7C-A7FA-663D099A0217}" />
+      <simple-id uuid="{BDC6E9FA-4C7E-4F31-B70E-71013FDEBDC4}" />
     </window>
-    <window class="worksheet" name="PPS by Zone">
+    <window class="worksheet" hidden="true" name="PPS by Zone">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4335,9 +4335,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{AC11164D-46BD-43A6-B338-58A0D8EC462A}" />
+      <simple-id uuid="{47F69B34-77C5-40FA-87B5-07CB4F512EBD}" />
     </window>
-    <window class="worksheet" name="Shot Mix Trend">
+    <window class="worksheet" hidden="true" name="Shot Mix Trend">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4358,9 +4358,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{9C443D90-5066-4063-BDFC-A2F29A8EAD97}" />
+      <simple-id uuid="{003933FB-1DC2-44DC-AA04-7366C69786BC}" />
     </window>
-    <window class="worksheet" name="Three-Point Rate by Month">
+    <window class="worksheet" hidden="true" name="Three-Point Rate by Month">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4381,9 +4381,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{C9214A02-4C8F-4EEF-B115-3BD94F5EED24}" />
+      <simple-id uuid="{72869B7A-C2F4-48DD-9DB8-40C1E19A58C0}" />
     </window>
-    <window class="worksheet" name="League Shot Chart">
+    <window class="worksheet" hidden="true" name="League Shot Chart">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4404,9 +4404,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{FCA84DDD-48EE-4F89-BF6D-788E78929C88}" />
+      <simple-id uuid="{5A0F5715-C98C-48C5-8343-97505A0EC150}" />
     </window>
-    <window class="worksheet" name="Player Shot Chart">
+    <window class="worksheet" hidden="true" name="Player Shot Chart">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4427,9 +4427,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{613D9C11-FCB0-4257-B6E1-897919A56AA0}" />
+      <simple-id uuid="{AE6A6515-3FBA-4BB1-8775-2EE77C3424E2}" />
     </window>
-    <window class="worksheet" name="Player Leaderboard">
+    <window class="worksheet" hidden="true" name="Player Leaderboard">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4450,9 +4450,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{3C102F40-8EE7-4410-95B9-3321B2B605A0}" />
+      <simple-id uuid="{FA0F47AC-DF71-4293-AEDE-1EF944501A9C}" />
     </window>
-    <window class="worksheet" name="Shot-Making Ranking">
+    <window class="worksheet" hidden="true" name="Shot-Making Ranking">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4473,9 +4473,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{C36251BA-5C8F-48A8-ABCF-922DB57E3291}" />
+      <simple-id uuid="{2855AED5-B13E-4708-93ED-D34EE817247A}" />
     </window>
-    <window class="worksheet" name="Volume vs Efficiency">
+    <window class="worksheet" hidden="true" name="Volume vs Efficiency">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4496,9 +4496,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{E5456721-1F23-424E-B922-E35B192C9C94}" />
+      <simple-id uuid="{A43E53B4-21AE-4076-B8A5-DBBB729F6044}" />
     </window>
-    <window class="worksheet" name="Team Diet vs Efficiency">
+    <window class="worksheet" hidden="true" name="Team Diet vs Efficiency">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4519,9 +4519,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{F445A4CE-2613-4493-AB1D-F58053BF67C4}" />
+      <simple-id uuid="{E8B907AB-B272-471F-A354-CD6346BE8915}" />
     </window>
-    <window class="worksheet" name="Team Shot Mix">
+    <window class="worksheet" hidden="true" name="Team Shot Mix">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4542,9 +4542,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{A66A3239-3376-433C-8273-8502356AA3B4}" />
+      <simple-id uuid="{0F9F629D-FF9E-4908-BD57-95AC4342F029}" />
     </window>
-    <window class="worksheet" name="Late-Game KPI">
+    <window class="worksheet" hidden="true" name="Late-Game KPI">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4565,9 +4565,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{C131A3A6-75B7-4ED9-9E63-F85416B50795}" />
+      <simple-id uuid="{C18E1036-EBC0-4F01-81DB-213F2D796BB9}" />
     </window>
-    <window class="worksheet" name="3P% by Minute">
+    <window class="worksheet" hidden="true" name="3P% by Minute">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4588,9 +4588,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{19CFB512-5F7A-40DD-8E56-FFE60E712EBD}" />
+      <simple-id uuid="{A9BF37C1-CB47-4935-8B17-C85C4126B721}" />
     </window>
-    <window class="worksheet" name="Corner 3 vs Mid-Range FG%">
+    <window class="worksheet" hidden="true" name="Corner 3 vs Mid-Range FG%">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4611,9 +4611,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{BA5D1C18-7525-4A76-B26C-2BA87DDC6450}" />
+      <simple-id uuid="{FF184910-398B-4203-8B70-B70B1276F9E9}" />
     </window>
-    <window class="worksheet" name="Corner 3 vs Mid-Range PPS">
+    <window class="worksheet" hidden="true" name="Corner 3 vs Mid-Range PPS">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4634,9 +4634,9 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{1C3AC0D9-5901-4ABA-8C70-A883718CF66B}" />
+      <simple-id uuid="{6A3C5D21-4AE2-4648-B781-8398616030DF}" />
     </window>
-    <window class="worksheet" name="Test Results">
+    <window class="worksheet" hidden="true" name="Test Results">
       <cards>
         <edge name="left">
           <strip size="160">
@@ -4657,7 +4657,7 @@
           </strip>
         </edge>
       </cards>
-      <simple-id uuid="{D610F976-1054-45D1-8757-9FB86A033C11}" />
+      <simple-id uuid="{C8319ADB-96A9-423E-953B-57BD4E07058D}" />
     </window>
     <window class="dashboard" maximized="true" name="League Overview">
       <viewpoints>
@@ -4675,7 +4675,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{F9775C54-D413-4BB5-BA42-5D786A09C43E}" />
+      <simple-id uuid="{661A959F-E5F6-4A94-A96D-6F8B02F6F8C8}" />
     </window>
     <window class="dashboard" maximized="true" name="Shot Charts">
       <viewpoints>
@@ -4687,7 +4687,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{38FCAD38-F7A3-45B8-AB53-63A6528B017F}" />
+      <simple-id uuid="{43A09156-C14C-48FD-9FF2-D9ED69457E06}" />
     </window>
     <window class="dashboard" maximized="true" name="Player Efficiency">
       <viewpoints>
@@ -4698,7 +4698,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{3DD35256-22B8-4FD0-B916-F7E84BB04C6E}" />
+      <simple-id uuid="{6BAACA69-5C2B-441A-A022-214A61C6BD03}" />
     </window>
     <window class="dashboard" maximized="true" name="Team Shot Diet">
       <viewpoints>
@@ -4710,7 +4710,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{9D21C275-A256-4610-84AF-A58FC6DE144E}" />
+      <simple-id uuid="{70B37BEB-AF11-4765-ACF7-7394CC483B6E}" />
     </window>
     <window class="dashboard" maximized="true" name="Hypothesis Tests">
       <viewpoints>
@@ -4731,7 +4731,7 @@
         </viewpoint>
       </viewpoints>
       <active id="-1" />
-      <simple-id uuid="{A4230388-A9BE-41EB-8B55-CC1AD4D71D60}" />
+      <simple-id uuid="{78606A02-81C1-4C38-8938-F87B0A5999A3}" />
     </window>
   </windows>
 </workbook>
