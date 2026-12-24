@@ -13,3 +13,4 @@ exports/r/
 .Rapp.history
 *.twbr
 *.hyper
+tableau/extracts/

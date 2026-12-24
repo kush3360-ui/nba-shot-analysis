@@ -22,11 +22,15 @@ lines <- list(
   arc(237.5, three_angle, pi - three_angle),                                                  # 3PT arc (23.75 ft)
   arc(60, pi, 2 * pi, cy = 422.5)                                                             # centre circle
 )
-p <- ggplot() +
-  lapply(lines, function(d) geom_path(data = d, aes(x, y), colour = "#9AA5B1", linewidth = 0.9)) +
-  scale_x_continuous(limits = c(-250, 250), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(-47.5, 422.5), expand = c(0, 0)) +
-  coord_fixed(clip = "off") +
-  theme_void() +
-  theme(plot.margin = margin(0, 0, 0, 0), plot.background = element_rect(fill = "#FAFAF7", colour = NA))
-ggsave("tableau/court_halfcourt.png", p, width = 1000 / 200, height = 940 / 200, dpi = 200)
+court <- function(line, fill, file) {
+  p <- ggplot() +
+    lapply(lines, function(d) geom_path(data = d, aes(x, y), colour = line, linewidth = 0.9)) +
+    scale_x_continuous(limits = c(-250, 250), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(-47.5, 422.5), expand = c(0, 0)) +
+    coord_fixed(clip = "off") +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0), plot.background = element_rect(fill = fill, colour = NA))
+  ggsave(file, p, width = 1000 / 200, height = 940 / 200, dpi = 200)
+}
+court("#9AA5B1", "#FAFAF7", "tableau/court_halfcourt.png")        # light theme
+court("#5A6778", "#171D25", "tableau/court_halfcourt_dark.png")   # dark theme used by the workbook

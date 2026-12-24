@@ -10,10 +10,11 @@ from __future__ import annotations
 
 import uuid
 import xml.etree.ElementTree as ET
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "tableau" / "NBA_Shot_Efficiency.twb"
+OUT = Path(os.environ.get("NBA_TWB_OUT", ROOT / "tableau" / "NBA_Shot_Efficiency.twb"))
 SHOTS_DIR = ROOT / "exports" / "tableau"
 STATS_DIR = ROOT / "exports" / "stats"
 
@@ -185,6 +186,24 @@ def add_calc_columns(parent):
         column_el(parent, f"Calculation_{key}", dt, role, typ, caption, formula, fmt)
 
 
+# Tableau Public only opens and publishes workbooks whose data sources are extracts.
+# The extract blocks come from a workbook Tableau itself saved; the .hyper files are
+# git-ignored, so rebuild them (Data > <source> > Extract Data in Tableau) if the CSVs change.
+EXTRACTS = {"NBA Shots": ROOT / "tableau" / "extracts" / "nba_shots.hyper",
+            "Stat Tests": ROOT / "tableau" / "extracts" / "stat_tests.hyper"}
+
+
+def add_extract(ds, caption):
+    template = ET.parse(ROOT / "tableau" / "extract_template.xml").getroot()
+    for ext in template.findall("extract"):
+        if ext.find("connection/refresh/refresh-event").get("add-from-file-path") == caption:
+            ext.find("connection").set("dbname", str(EXTRACTS[caption]))
+            ext.attrib.pop("user-specific", None)      # needs a format flag this file doesn't declare
+            ds.append(ext)
+            return
+    raise KeyError(caption)
+
+
 def datasource(parent, name, caption, directory, filename, cols, with_calcs):
     ds = sub(parent, "datasource", caption=caption, inline="true", name=name, version="18.1")
     conn = sub(ds, "connection", **{"class": "federated"})
@@ -211,9 +230,11 @@ def datasource(parent, name, caption, directory, filename, cols, with_calcs):
         add_calc_columns(ds)
         for inst in (dim("zone_group"), dim("Calculation_RESULT")):   # palettes below refer to these
             instance_el(ds, inst, cols)
+    add_extract(ds, caption)
+    if with_calcs:
         rule = sub(sub(ds, "style"), "style-rule", element="mark")
         for field, colors in (("[none:zone_group:nk]", ZONE_COLORS),
-                              ("[none:Calculation_RESULT:nk]", {"Made": "#1f4e79", "Missed": "#c9ced3"})):
+                              ("[none:Calculation_RESULT:nk]", {"Made": ACCENT, "Missed": "#4a5563"})):
             e = sub(rule, "encoding", attr="color", field=field, type="palette")
             for value, color in colors.items():
                 sub(sub(e, "map", to=color), "bucket").text = f'"{value}"'
@@ -253,8 +274,10 @@ def season(group, only=None):
 
 ZONE_ORDER = ["Rim (Restricted Area)", "Paint (Non-RA)", "Mid-Range", "Corner 3", "Above the Break 3"]
 OVERVIEW, CHARTS, PLAYERS, TEAMS = season(2), season(3), season(4, "2025-26"), season(5, "2025-26")
-ZONE_COLORS = dict(zip(ZONE_ORDER, ["#1f4e79", "#5b8db8", "#c0392b", "#e08e0b", "#2e8b57"]))
-RAMP = ["#c0392b", "#e6a49c", "#e8e8e8", "#8fb0cf", "#1f4e79"]   # red (poor) -> grey -> navy (good)
+# Dark "arena" theme, modelled on Tableau Public NBA vizzes such as Zak Geis's NBA Shots
+BG, PANEL, TEXT, MUTED, ACCENT = "#0f1419", "#171d25", "#e6eaf0", "#8b96a5", "#f28c28"
+ZONE_COLORS = dict(zip(ZONE_ORDER, ["#f28c28", "#f6c46b", "#6b7685", "#4fb3e8", "#2f78c4"]))
+RAMP = ["#2f78c4", "#5f8fb8", "#4a5563", "#e8833a", "#f25c2d"]   # cold blue (poor) -> dark grey -> hot orange (good)
 COURT_X, COURT_Y = (-250, 250), (-47.5, 422.5)                    # extent of court_halfcourt.png
 
 # Page 1: League Overview
@@ -500,7 +523,7 @@ DASHBOARDS = [
       ("Three-Point Rate by Month", 0, 63, 100, 37)],
      [("PPS by Zone", dim("season"))]),
     ("Shot Charts", "Shot charts: where efficiency lives",
-     "Left: every shot in the league; bigger dots = more attempts, navy = more points per shot, red = fewer. Right: one player's shots.",
+     "Left: every shot in the league; bigger dots = more attempts, orange = more points per shot, blue = fewer. Right: one player's shots.",
      [("League Shot Chart", 0, 0, 0, 0), ("Player Shot Chart", 0, 0, 0, 0)], []),
     ("Player Efficiency", "Who makes shots better than expected?",
      "Points over expected (POE) = points scored minus what a league-average shooter would score on the same shots. Players with 500+ attempts in a season.",
@@ -510,7 +533,7 @@ DASHBOARDS = [
      "Only weakly: across teams, the rim + 3 share of shots correlates with points per shot at r = 0.10 in 2025-26. Shot-making matters as much as selection.",
      [("Team Diet vs Efficiency", 0, 16, 55, 84), ("Team Shot Mix", 55, 16, 45, 84)],
      [("Team Diet vs Efficiency", dim("season"))]),
-    ("Hypothesis Tests", "A/B tests in R: late-game threes and corner 3 vs mid-range",
+    ("Hypothesis Tests", "A/B tests: clutch threes and corner 3s",
      "Late-game 3P% drops 3.7 points (95% CI -4.2 to -3.3), confirmed with a game-clustered bootstrap, a within-player paired test and logistic regression. A corner 3 is worth 0.33 more points per shot than a mid-range jumper.",
      [("Late-Game KPI", 0, 13, 60, 14), ("3P% by Minute", 0, 27, 60, 38), ("Corner 3 vs Mid-Range FG%", 60, 13, 20, 52),
       ("Corner 3 vs Mid-Range PPS", 80, 13, 20, 52), ("Test Results", 0, 65, 100, 35)],
@@ -532,12 +555,12 @@ def px_zone(root, zid, x, y, w, h, **attrs):
 
 def shot_chart_zones(root, zid):
     w, h, top = 570, 536, 170                       # 570:536 keeps the court's 500:470 proportions
-    court = str(ROOT / "tableau" / "court_halfcourt.png")
+    court = str(ROOT / "tableau" / "court_halfcourt_dark.png")
     for x, chart, label, inst, legend in (
             (15, "League Shot Chart", "League, by court location", dim("season"), usr("PPS")),
             (615, "Player Shot Chart", "One player, shot by shot", dim("player_name"), dim("Calculation_RESULT"))):
         t = px_zone(root, zid, x, 112, 340, 50, **{"type-v2": "text"})
-        sub(sub(t, "formatted-text"), "run", bold="true", fontsize="13").text = label
+        sub(sub(t, "formatted-text"), "run", bold="true", fontcolor=TEXT, fontsize="13").text = label
         px_zone(root, zid, x + 350, 108, 220, 56, mode="dropdown", name=chart, param=q(DS, inst),
                 **{"type-v2": "filter"})
         px_zone(root, zid, x, top, w, h, param=court, **{"is-scaled": "1", "type-v2": "bitmap"})
@@ -555,10 +578,10 @@ def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
     root = sub(zones, "zone", h="100000", id=next(zid), **{"type-v2": "layout-basic"}, w="100000", x="0", y="0")
     t = sub(root, "zone", h="5000", id=next(zid), **{"type-v2": "text"}, w="80000", x="1000", y="1000")
     ft = sub(t, "formatted-text")
-    sub(ft, "run", bold="true", fontsize="20").text = title
+    sub(ft, "run", bold="true", fontcolor=TEXT, fontname="Tableau Bold", fontsize="24").text = title.upper()
     s = sub(root, "zone", h="5000", id=next(zid), **{"type-v2": "text"}, w="98000", x="1000", y="6000")
     ft = sub(s, "formatted-text")
-    sub(ft, "run", fontcolor="#555555", fontsize="11").text = subtitle
+    sub(ft, "run", fontcolor=MUTED, fontsize="11").text = subtitle
     for i, (sheet_name, inst) in enumerate(filter_cards):
         ds = DS
         sub(root, "zone", h="4500", id=next(zid), mode="dropdown", name=sheet_name,
@@ -567,9 +590,11 @@ def build_dashboard(parent, name, title, subtitle, tiles, filter_cards):
         shot_chart_zones(root, zid)
         tiles = []
     for sheet_name, inst, x, y, w, h in LEGENDS.get(name, []):
-        sub(root, "zone", h=str(h * 1000), id=next(zid), **{"leg-item-layout": "horz"}, name=sheet_name,
-            **{"pane-specification-id": "0"}, param=q(DS, inst), **{"show-title": "false"},
-            **{"type-v2": "color"}, w=str(w * 1000 - 1000), x=str(x * 1000 + 500), y=str(y * 1000))
+        k = sub(root, "zone", h=str(h * 1000), id=next(zid), **{"type-v2": "text"},
+                w=str(w * 1000 - 1000), x=str(x * 1000 + 500), y=str(y * 1000))
+        ft = sub(k, "formatted-text")
+        for zone, color in ZONE_COLORS.items():
+            sub(ft, "run", bold="true", fontcolor=color, fontsize="11").text = f"\u25cf {VALUE_ALIASES['zone_group'].get(zone, zone)}     "
     for sheet_name, x, y, w, h in tiles:
         yy = max(y, 11)
         hh = h - (yy - y)
@@ -603,6 +628,61 @@ def build_windows(parent):
         simple_id(w)
 
 
+def rule(style, element):
+    for r_ in style.findall("style-rule"):
+        if r_.get("element") == element:
+            return r_
+    return sub(style, "style-rule", element=element)
+
+
+def fmt(rule_, attr, value, **kw):
+    if not any(f.get("attr") == attr and all(f.get(k) == v for k, v in kw.items()) for f in rule_.findall("format")):
+        sub(rule_, "format", attr=attr, **kw, value=value)
+
+
+def zone_style(zone, **formats):
+    zs = zone.find("zone-style")
+    if zs is None:
+        zs = sub(zone, "zone-style")
+    for attr, value in formats.items():
+        sub(zs, "format", attr=attr.replace("_", "-"), value=value)
+
+
+def apply_theme(wb):
+    """Dark arena theme: dark canvas, slightly lighter panels, light text, no grid lines."""
+    style = ET.Element("style")
+    wb.insert(list(wb).index(wb.find("preferences")) + 1, style)
+    r_ = sub(style, "style-rule", element="all")
+    sub(r_, "format", attr="font-family", value="Tableau Book")
+    sub(r_, "format", attr="color", value=TEXT)
+    for ws in wb.find("worksheets"):
+        lo = ET.Element("layout-options")
+        sub(sub(sub(lo, "title"), "formatted-text"), "run", fontcolor=TEXT, fontname="Tableau Semibold",
+            fontsize="13").text = ws.get("name")
+        ws.insert(0, lo)
+        st = ws.find("table/style")
+        fmt(rule(st, "worksheet"), "color", TEXT)
+        fmt(rule(st, "table"), "background-color", "#00000000")
+        fmt(rule(st, "title"), "background-color", "#00000000")
+        for element in ("gridline", "zeroline"):
+            for scope in ("rows", "cols"):
+                fmt(rule(st, element), "line-visibility", "off", scope=scope)
+        if ws.find("table/panes/pane/encodings/color") is None:
+            fmt(rule(st, "mark"), "mark-color", ACCENT)
+        fmt(rule(st, "quick-filter"), "background-color", PANEL)
+        for element in ("pane", "header"):                      # table row banding: dark, not white
+            fmt(rule(st, element), "band-color", "#1e2630")
+    for d in wb.find("dashboards"):
+        root = d.find("zones/zone")
+        zone_style(root, background_color=BG)
+        for z in root.findall("zone"):
+            kind = z.get("type-v2")
+            if kind is None and z.get("name"):                      # a worksheet tile
+                zone_style(z, background_color=PANEL, border_style="none", margin="4", padding="8")
+            elif kind == "filter":
+                zone_style(z, background_color=PANEL, margin="4", padding="4")
+
+
 def main() -> None:
     wb = ET.Element("workbook", {
         "original-version": "18.1", "source-build": "2024.2.0 (20242.24.0613.0130)",
@@ -610,7 +690,8 @@ def main() -> None:
         "xmlns:user": "http://www.tableausoftware.com/xml/user",
     })
     manifest = sub(wb, "document-format-change-manifest")   # tells Tableau which tag names this file uses
-    for flag in ("SheetIdentifierTracking", "SortTagCleanup", "WindowsPersistSimpleIdentifiers"):
+    for flag in ("ObjectModelEncapsulateLegacy", "ObjectModelExtractV2", "SheetIdentifierTracking", "SortTagCleanup",
+                 "WindowsPersistSimpleIdentifiers", "WorksheetBackgroundTransparency"):
         sub(manifest, flag)
     sub(wb, "preferences")
     dss = sub(wb, "datasources")
@@ -623,11 +704,12 @@ def main() -> None:
     for d in DASHBOARDS:
         build_dashboard(dbs, *d)
     build_windows(wb)
+    apply_theme(wb)
 
     ET.indent(wb, space="  ")
     xml = ET.tostring(wb, encoding="unicode")
     OUT.write_text("<?xml version='1.0' encoding='utf-8' ?>\n\n" + xml + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)}: {len(C)} calculated fields, {len(WORKSHEETS)} worksheets, "
+    print(f"wrote {OUT}: {len(C)} calculated fields, {len(WORKSHEETS)} worksheets, "
           f"{len(DASHBOARDS)} dashboards")
 
 

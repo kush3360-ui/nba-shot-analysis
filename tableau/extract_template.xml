@@ -1,0 +1,676 @@
+<!-- Extract blocks Tableau wrote when the CSV sources were extracted (2026-12-17).
+     build_workbook.py inserts them and points dbname at tableau/extracts/*.hyper. -->
+<extracts>
+<extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='/Users/kushpatel/Downloads/nba-shot-analysis/tableau/NBA Shots.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/17/2026 09:51:34 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='NBA Shots' increment-value='%null%' refresh-type='create' rows-inserted='1089147' timestamp-start='2026-12-17 21:51:33.293' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>shot_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[shot_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>shot_id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1089147</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>season</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[season]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>season</remote-alias>
+              <ordinal>1</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>game_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[game_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>game_id</remote-alias>
+              <ordinal>2</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>35881</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>game_date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[game_date]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>game_date</remote-alias>
+              <ordinal>3</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>1166</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>player_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[player_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>player_id</remote-alias>
+              <ordinal>4</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2224</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>player_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[player_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>player_name</remote-alias>
+              <ordinal>5</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2224</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>team_abbr</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[team_abbr]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>team_abbr</remote-alias>
+              <ordinal>6</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>30</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>team_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[team_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>team_name</remote-alias>
+              <ordinal>7</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>30</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>opponent_abbr</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[opponent_abbr]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>opponent_abbr</remote-alias>
+              <ordinal>8</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>30</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>venue</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[venue]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>venue</remote-alias>
+              <ordinal>9</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>game_phase</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[game_phase]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>game_phase</remote-alias>
+              <ordinal>10</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>period</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[period]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>period</remote-alias>
+              <ordinal>11</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>seconds_left_in_period</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[seconds_left_in_period]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>seconds_left_in_period</remote-alias>
+              <ordinal>12</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>802</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>minutes_left_in_period</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[minutes_left_in_period]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>minutes_left_in_period</remote-alias>
+              <ordinal>13</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>zone_group</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[zone_group]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>zone_group</remote-alias>
+              <ordinal>14</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>zone_sort</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[zone_sort]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>zone_sort</remote-alias>
+              <ordinal>15</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>zone_area</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[zone_area]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>zone_area</remote-alias>
+              <ordinal>16</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>distance_bucket</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[distance_bucket]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>distance_bucket</remote-alias>
+              <ordinal>17</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>shot_distance_ft</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[shot_distance_ft]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>shot_distance_ft</remote-alias>
+              <ordinal>18</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>47</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>shot_family</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[shot_family]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>shot_family</remote-alias>
+              <ordinal>19</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>action_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[action_type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>action_type</remote-alias>
+              <ordinal>20</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>45</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loc_x</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[loc_x]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>loc_x</remote-alias>
+              <ordinal>21</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>633</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loc_y</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[loc_y]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>loc_y</remote-alias>
+              <ordinal>22</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>599</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>shot_value</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[shot_value]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>shot_value</remote-alias>
+              <ordinal>23</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>is_three</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[is_three]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>is_three</remote-alias>
+              <ordinal>24</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>shot_made</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[shot_made]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>shot_made</remote-alias>
+              <ordinal>25</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>points</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[points]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>points</remote-alias>
+              <ordinal>26</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>expected_points</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[expected_points]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>expected_points</remote-alias>
+              <ordinal>27</ordinal>
+              <family>nba_shots.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>25</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+<extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>
+        <connection access_mode='readonly' authentication='auth-none' author-locale='en_US' class='hyper' dbname='/Users/kushpatel/Documents/My Tableau Repository/Datasources/Stat Tests.hyper' default-settings='yes' schema='Extract' sslmode='' tablename='Extract' update-time='12/17/2026 09:53:32 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <refresh>
+            <refresh-event add-from-file-path='Stat Tests' increment-value='%null%' refresh-type='create' rows-inserted='13' timestamp-start='2026-12-17 21:53:32.861' />
+          </refresh>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>test_id</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[test_id]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>test_id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>question</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[question]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>question</remote-alias>
+              <ordinal>1</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>method</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[method]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>method</remote-alias>
+              <ordinal>2</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>group_a</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[group_a]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>group_a</remote-alias>
+              <ordinal>3</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>6</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>group_b</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[group_b]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>group_b</remote-alias>
+              <ordinal>4</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>metric</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[metric]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>metric</remote-alias>
+              <ordinal>5</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>value_a</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[value_a]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>value_a</remote-alias>
+              <ordinal>6</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>value_b</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[value_b]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>value_b</remote-alias>
+              <ordinal>7</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>n_a</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[n_a]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>n_a</remote-alias>
+              <ordinal>8</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>n_b</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[n_b]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>n_b</remote-alias>
+              <ordinal>9</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>diff</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[diff]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>diff</remote-alias>
+              <ordinal>10</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ci_low</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ci_low]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ci_low</remote-alias>
+              <ordinal>11</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ci_high</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ci_high]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>ci_high</remote-alias>
+              <ordinal>12</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>p_value</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[p_value]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>p_value</remote-alias>
+              <ordinal>13</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>11</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>effect_size</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[effect_size]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>effect_size</remote-alias>
+              <ordinal>14</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>9</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>effect_size_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[effect_size_name]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>effect_size_name</remote-alias>
+              <ordinal>15</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>significant_at_05</remote-name>
+              <remote-type>11</remote-type>
+              <local-name>[significant_at_05]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>significant_at_05</remote-alias>
+              <ordinal>16</ordinal>
+              <family>hypothesis_test_results.csv</family>
+              <local-type>boolean</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Migrated Data]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+</extracts>
